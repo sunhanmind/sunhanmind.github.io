@@ -1,0 +1,39 @@
+/* 명상 질문 모음 (/qa/) — academy.css 위에 더하는 규칙 */
+.qa-doc .crumb{font-family:var(--sans);font-size:13px;color:var(--ash);margin:0 0 18px}
+.qa-doc .crumb a{color:var(--celadon);text-decoration:none}
+.qa-doc h1{font-size:clamp(24px,4.4vw,32px);line-height:1.45;margin:0 0 18px}
+.qa-doc .answer{font-family:var(--serif);font-size:18px;line-height:1.9;color:var(--ink);margin:0 0 26px;padding-left:16px;border-left:3px solid var(--celadon)}
+.qa-doc .key{background:var(--paper-2);border-radius:4px;padding:20px 22px 8px;margin:0 0 34px}
+.qa-doc .key b{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:var(--celadon);margin-bottom:10px}
+.qa-doc .key ol{margin:0;padding-left:1.3em}
+.qa-doc .key li{font-size:15.5px;line-height:1.85;margin:0 0 12px}
+.qa-doc .body.book ul,.qa-doc .body.book ol{margin:0 0 2em;padding-left:1.3em;line-height:1.95}
+.qa-doc .body.book li{margin:0 0 .6em}
+.qa-doc .body.book h3{font-family:'Noto Serif KR',serif;font-size:17px;line-height:1.6;margin:2em 0 .8em}
+.qa-doc .body.book a,.qa-doc .sources a,.qa-doc .more a,.about-box a{color:var(--celadon)}
+.qa-doc .cite{font-family:var(--sans);font-size:12.5px !important;color:var(--ash);margin:-1.2em 0 2.2em !important;text-align:left !important}
+.qa-doc .cite a{color:var(--ash);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:2px}
+.tbl{overflow-x:auto;margin:0 0 2em;-webkit-overflow-scrolling:touch}
+.tbl table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:14px;line-height:1.7}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.tbl thead th{border-bottom:1.5px solid var(--ink);font-weight:500;white-space:nowrap}
+.tbl tbody th{font-weight:500;white-space:nowrap;color:var(--ink-2)}
+.qa-doc .sources{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-family:var(--sans);font-size:13.5px;line-height:1.8;color:var(--ash)}
+.qa-doc .sources h2{font-family:var(--sans);font-size:13px;letter-spacing:.18em;font-weight:500;color:var(--celadon);margin:0 0 10px}
+.qa-doc .sources ol{padding-left:1.4em;margin:0 0 12px}
+.qa-doc .sources li{scroll-margin-top:80px}
+.qa-doc .upd{font-family:var(--sans);font-size:12.5px;color:var(--ash);margin:18px 0 0}
+.qa-doc .more{margin-top:40px;padding:22px 0 0;border-top:1px solid var(--ink)}
+.qa-doc .more ul{list-style:none;padding:0;margin:12px 0}
+.qa-doc .more li{border-bottom:1px solid var(--line)}
+.qa-doc .more li a{display:block;padding:12px 2px;font-family:var(--serif);font-size:16.5px;line-height:1.6;text-decoration:none;color:var(--ink)}
+.qa-doc .more li a:hover{color:var(--celadon)}
+.qa-doc .more p{font-family:var(--sans);font-size:14px}
+.cat-chips{margin-top:26px}
+.cat-chips .chip span{color:var(--ash);margin-left:4px;font-size:12px}
+.clist.first a{grid-template-columns:minmax(0,1fr)}
+.clist.first .tt,.clist.first .ds{grid-column:1}
+.about-box .tbl{margin-top:14px}
+.about-box .note{font-size:13px;color:var(--ash);margin:10px 0 0}
+.arch .series{scroll-margin-top:70px}
+footer.foot a{color:inherit}
