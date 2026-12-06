@@ -37,3 +37,12 @@
 .about-box .note{font-size:13px;color:var(--ash);margin:10px 0 0}
 .arch .series{scroll-margin-top:70px}
 footer.foot a{color:inherit}
+
+.byline{margin:2.4rem 0 1.6rem;padding:1.2rem 1.3rem;border-left:3px solid var(--accent,#8a6d3b);background:rgba(138,109,59,.06);border-radius:4px}
+.byline p{margin:.4rem 0;line-height:1.75}
+.byline .byline-links{font-size:.92em}
+.diff-list{list-style:none;padding:0;margin:0;display:grid;gap:.9rem;grid-template-columns:repeat(2,1fr)}
+@media (max-width:640px){.diff-list{grid-template-columns:1fr}}
+.diff-list li{padding:1rem 1.1rem;border:1px solid rgba(0,0,0,.1);border-radius:6px;line-height:1.7}
+.diff-list b{display:block;margin-bottom:.35rem;font-family:'Gowun Batang',serif;font-size:1.08em}
+.diff-list span{font-size:.95em}
