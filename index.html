@@ -425,6 +425,25 @@ footer a{color:rgba(245,241,232,.55)}
   html{scroll-behavior:auto}
 }
 a:focus-visible{outline:2px solid var(--celadon);outline-offset:3px}
+/* ─────────── 고민별 질문 ─────────── */
+#ask{padding-top:20px}
+#ask .wrap{max-width:960px}
+#ask h2,#ask > .wrap > p{max-width:760px}
+.asks{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;margin-top:40px;border-top:1px solid var(--line);counter-reset:a}
+.asks li{border-bottom:1px solid var(--line)}
+.asks a{display:grid;grid-template-columns:34px 1fr 18px;align-items:baseline;gap:14px;padding:24px 4px;text-decoration:none;color:var(--ink);transition:padding .35s ease,color .35s ease}
+.asks .n{font-family:var(--latin);font-size:12px;letter-spacing:.12em;color:var(--gold)}
+.asks .t{display:flex;flex-direction:column;gap:6px}
+.asks b{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.5;letter-spacing:-.02em}
+.asks em{font-style:normal;font-size:13.5px;color:var(--ash);line-height:1.6}
+.asks i{font-style:normal;color:var(--celadon);opacity:.55;transform:translateX(-4px);transition:transform .35s ease,opacity .35s ease}
+.asks a:hover{padding-left:10px}
+.asks a:hover b{color:var(--celadon)}
+.asks a:hover i{opacity:1;transform:none}
+.ask-all{display:inline-flex;align-items:center;gap:12px;margin-top:34px;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--celadon);padding-bottom:4px;transition:color .3s}
+.ask-all span{font-family:var(--latin);font-size:12px;letter-spacing:.1em;color:var(--ash)}
+.ask-all:hover{color:var(--celadon)}
+@media(max-width:720px){.asks{grid-template-columns:1fr}.asks a{padding:20px 2px}.asks b{font-size:17.5px}#ask br.pc{display:none}}
 </style>
 </head>
 <body>
@@ -628,6 +647,30 @@ a:focus-visible{outline:2px solid var(--celadon);outline-offset:3px}
       지치고 흐트러진 채로 오시는 건 괜찮습니다. 그 자리에서 시작하면 됩니다.<br>
       어느 것도 잘못이 아닙니다. 다만 저희가 걷는 길과 방향이 다를 뿐입니다.
     </p>
+  </div>
+</section>
+
+<!-- ══════════ ③-2 고민별 질문 ══════════ -->
+<section id="ask">
+  <div class="wrap">
+    <div class="eyebrow rv">Questions</div>
+    <h2 class="rv">지금, 어떤 것이 가장 궁금하신가요</h2>
+    <p class="rv">처음 오시는 분들이 가장 많이 묻는 질문을, 고민에 따라 나눠 두었습니다. <br class="pc">20년 넘게 명상을 지도해 온 두 지도자가 수업에서 실제로 답해 온 내용입니다.</p>
+
+    <ol class="asks rv">
+      <li><a href="/qa/how-to-start-meditation.html"><span class="n">01</span><span class="t"><b>명상을 처음 시작할 때</b><em>처음에는 무엇부터 해야 하나요?</em></span><i aria-hidden="true">→</i></a></li>
+      <li><a href="/qa/insomnia-causes.html"><span class="n">02</span><span class="t"><b>잠이 오지 않을 때</b><em>불면은 왜 생기나요?</em></span><i aria-hidden="true">→</i></a></li>
+      <li><a href="/qa/anxiety-body-signs.html"><span class="n">03</span><span class="t"><b>불안하고 몸이 긴장될 때</b><em>불안할 때 몸에는 어떤 반응이 나타나나요?</em></span><i aria-hidden="true">→</i></a></li>
+      <li><a href="/qa/many-thoughts.html"><span class="n">04</span><span class="t"><b>생각이 멈추지 않을 때</b><em>잡생각이 많아지면 어떻게 해야 하나요?</em></span><i aria-hidden="true">→</i></a></li>
+      <li><a href="/qa/emotional-acceptance-meditation.html"><span class="n">05</span><span class="t"><b>같은 감정이 되풀이될 때</b><em>감정 수용 명상</em></span><i aria-hidden="true">→</i></a></li>
+      <li><a href="/qa/relationship-patterns.html"><span class="n">06</span><span class="t"><b>관계가 늘 같은 데서 막힐 때</b><em>관계에서 같은 문제가 되풀이되는 건 왜인가요?</em></span><i aria-hidden="true">→</i></a></li>
+      <li><a href="/qa/mind-diet.html"><span class="n">07</span><span class="t"><b>먹는 것이 조절되지 않을 때</b><em>마인드 다이어트</em></span><i aria-hidden="true">→</i></a></li>
+      <li><a href="/qa/spine-meditation.html"><span class="n">08</span><span class="t"><b>몸이 굳고 아플 때</b><em>척추 인지 명상</em></span><i aria-hidden="true">→</i></a></li>
+      <li><a href="/qa/member-stories.html"><span class="n">09</span><span class="t"><b>정말 달라지는지 궁금할 때</b><em>오래 수련한 회원들은 무엇이 달라졌나요?</em></span><i aria-hidden="true">→</i></a></li>
+      <li><a href="/qa/training-fee-factors.html"><span class="n">10</span><span class="t"><b>수련 비용이 궁금할 때</b><em>3개월 · 6개월 · 1년 과정과 회비</em></span><i aria-hidden="true">→</i></a></li>
+    </ol>
+
+    <a class="ask-all rv" href="/qa/">명상 질문 모음 전체 보기 <span>59편</span></a>
   </div>
 </section>
 
