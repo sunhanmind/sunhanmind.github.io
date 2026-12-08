@@ -102,7 +102,7 @@ footer.foot{padding-block:28px 40px;text-align:center;font-size:12px;color:var(-
 .pager-all{margin-top:14px;text-align:center;font-size:14px}
 .pager-all a{color:var(--celadon)}
 @media(max-width:520px){.pager{grid-template-columns:1fr}.pager .nx{grid-column:1}}
-.arch{max-width:880px;margin:0 auto;padding-block:48px 24px}
+.arch{max-width:760px;margin:0 auto;padding-block:48px 24px}
 .arch h1{font-size:clamp(28px,5vw,38px);line-height:1.35;margin-top:12px}
 .arch .intro{margin:14px 0 0;font-size:15.5px;line-height:1.9;color:var(--ink-2);max-width:34em}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
