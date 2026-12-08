@@ -64,3 +64,14 @@ footer.foot a{color:inherit}
 .book .gallery figure.ph-card img{aspect-ratio:1/1}
 .book .gallery figure.ph-wide img{aspect-ratio:4/3;object-fit:cover}
 @media (max-width:640px){.book .gallery.g3{grid-template-columns:1fr 1fr}.book figure.ph-portrait{max-width:86%}}
+/* ── 읽기 편한 글자 (2026-12-08 · 40·50대 휴대폰 기준) ── */
+.qa-doc .body p,.qa-doc .body li{font-size:17px!important;line-height:1.85!important}
+.qa-doc .body td,.qa-doc .body th{font-size:15.5px!important;line-height:1.7!important}
+.qa-doc .answer{font-size:19px!important;line-height:1.8!important}
+.qa-doc .key li{font-size:16.5px!important;line-height:1.75!important}
+.qa-doc .key b{font-size:14px!important;letter-spacing:.08em}
+.qa-doc .body h2{font-size:21px!important;line-height:1.45!important;margin-top:2.4em!important}
+.qa-doc .body h3{font-size:18px!important}
+.qa-doc figcaption,.qa-doc .crumb,.qa-doc .crumb a,.qa-doc .upd,.qa-doc .eyebrow,.qa-doc aside,.qa-doc aside p,.qa-doc aside a{font-size:14.5px!important}
+.qa-doc figcaption,.qa-doc .upd,.qa-doc aside p{color:#4f4a3f!important}
+.closing small,.foot{font-size:14px!important}
