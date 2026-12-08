@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12주 무의식 정화 과정 · 온라인 — 선한인연 선한명상</title>
+<meta name="description" content="한 주에 한 언어씩 몸으로 익히며 마음에서 올라오는 것을 알아차리는 선한명상 온라인 12주 과정.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="선한인연 선한명상">
+<meta property="og:title" content="12주 무의식 정화 과정 · 온라인 — 선한인연 선한명상">
+<meta property="og:description" content="한 주에 한 언어씩 몸으로 익히며 마음에서 올라오는 것을 알아차리는 선한명상 온라인 12주 과정.">
+<meta property="og:image" content="https://seonhan.kr/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://seonhan.kr/img/og-cover.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://seonhan.kr/online/12weeks/">
+<link rel="canonical" href="https://seonhan.kr/online/12weeks/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --ink:#14201B;          /* 먹 — 로고 배경의 깊은 솔빛 */
+  --ink-2:#1D2C25;
+  --paper:#F5F1E8;        /* 한지 */
+  --paper-2:#EDE7DA;
+  --celadon:#6E8B7E;      /* 청자 */
+  --celadon-lt:#9DB3A7;
+  --gold:#B08D5B;         /* 금 — 아주 아껴 씀 */
+  --glow:#A7E8BF;         /* 강조 — 먹 위에서만 쓰는 형광 청자 */
+  --ash:#7C7668;
+  --line:rgba(20,32,27,.14);
+  --line-lt:rgba(245,241,232,.18);
+  --serif:'Gowun Batang',serif;
+  --sans:'Noto Sans KR',sans-serif;
+  --latin:'Cormorant Garamond',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-weight:300;
+  line-height:1.95;letter-spacing:-.01em;word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--celadon);color:var(--paper)}
+
+/* ─────────── 호흡선 · 시그니처 ─────────── */
+.thread{
+  position:fixed;left:50%;top:0;width:1px;height:100vh;
+  background:linear-gradient(180deg,transparent,var(--line) 12%,var(--line) 88%,transparent);
+  z-index:1;pointer-events:none;opacity:.55;
+}
+.thread.on-ink{background:linear-gradient(180deg,transparent,var(--line-lt) 12%,var(--line-lt) 88%,transparent)}
+
+/* ─────────── 내비 ─────────── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 28px;
+  background:rgba(20,32,27,0);backdrop-filter:blur(0px);
+  transition:background .5s ease,backdrop-filter .5s ease,padding .4s ease;
+}
+.nav.solid{background:rgba(245,241,232,.92);backdrop-filter:blur(14px);padding:12px 28px;border-bottom:1px solid var(--line)}
+.nav-brand{font-family:var(--serif);font-size:16px;letter-spacing:.06em;color:var(--paper);transition:color .5s}
+.nav.solid .nav-brand{color:var(--ink)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{
+  font-size:13px;letter-spacing:.02em;text-decoration:none;
+  color:rgba(245,241,232,.72);transition:color .3s;
+}
+.nav.solid .nav-links a{color:var(--ash)}
+.nav-links a:hover{color:var(--celadon-lt)}
+.nav.solid .nav-links a:hover{color:var(--celadon)}
+.nav-cta{
+  border:1px solid rgba(245,241,232,.4);border-radius:999px;
+  padding:7px 16px !important;color:var(--paper) !important;
+}
+.nav.solid .nav-cta{border-color:var(--celadon);color:var(--celadon) !important}
+@media(max-width:820px){.nav-links a:not(.nav-cta):not(.nav-acad){display:none}.nav{padding:14px 18px}.nav-links{gap:14px}}
+.nav-brand,.nav-links a{white-space:nowrap}
+/* 모바일 전체 메뉴 */
+.nav-menu{display:none;align-items:center;gap:6px;font:inherit;font-size:13px;cursor:pointer;background:none;border:1px solid rgba(245,241,232,.4);border-radius:999px;padding:7px 14px;color:var(--paper);white-space:nowrap}
+.nav.solid .nav-menu{border-color:var(--celadon);color:var(--celadon)}
+@media(max-width:820px){.nav-links .nav-cta{display:none}.nav-menu{display:inline-flex}}
+.mnav{position:fixed;inset:0;z-index:80;background:var(--ink);color:var(--paper);overflow-y:auto}
+.mnav[hidden]{display:none}
+.mnav-in{max-width:520px;margin:0 auto;padding:16px 22px 40px}
+.mnav-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line-lt)}
+.mnav-brand{font-family:var(--serif);font-size:16px;letter-spacing:.06em}
+.mnav-close{font:inherit;font-size:14px;background:none;border:1px solid rgba(245,241,232,.4);border-radius:999px;padding:7px 14px;color:var(--paper);cursor:pointer}
+.mnav ul{list-style:none;margin:8px 0 0;padding:0}
+.mnav li a{display:block;padding:15px 2px;font-family:var(--serif);font-size:19px;color:var(--paper);text-decoration:none;border-bottom:1px solid var(--line-lt)}
+.mnav li a:active{color:var(--glow)}
+.mnav-cta{display:block;margin-top:28px;text-align:center;padding:15px;border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:15px}
+
+@media(max-width:370px){.nav-acad .m-hide{display:none}.nav-brand{font-size:15px}.nav-cta{padding:6px 12px !important}}
+
+/* ─────────── 히어로 ─────────── */
+.hero{
+  position:relative;min-height:100svh;background:var(--ink);color:var(--paper);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:120px 24px 110px;overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 42%,rgba(110,139,126,.14),transparent 62%);
+  pointer-events:none;
+}
+/* 호흡 원 — 3초 들이쉬고 5초 내쉬기 */
+.breath{position:relative;width:186px;height:186px;margin-bottom:44px}
+.breath i{
+  position:absolute;inset:0;border-radius:50%;
+  border:1px solid rgba(157,179,167,.35);
+  animation:breathe 8s cubic-bezier(.42,0,.58,1) infinite;
+}
+.breath i:nth-child(2){animation-delay:-.5s;opacity:.5}
+.breath i:nth-child(3){animation-delay:-1s;opacity:.28}
+.breath-core{
+  position:absolute;inset:38%;border-radius:50%;
+  background:radial-gradient(circle,rgba(176,141,91,.5),transparent 70%);
+  animation:breathe 8s cubic-bezier(.42,0,.58,1) infinite;
+}
+@keyframes breathe{
+  0%{transform:scale(.62)}
+  37.5%{transform:scale(1)}   /* 3초 들숨 */
+  100%{transform:scale(.62)}  /* 5초 날숨 */
+}
+.breath-label{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-family:var(--latin);font-style:italic;font-size:13px;
+  letter-spacing:.14em;color:rgba(245,241,232,.5);white-space:nowrap;
+}
+.hero h1{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(29px,5.4vw,52px);line-height:1.55;letter-spacing:-.02em;
+}
+.hero h1 em{font-style:normal;color:var(--celadon-lt)}
+.hero-line{
+  margin-top:26px;font-family:var(--serif);font-size:clamp(16px,2.2vw,19.5px);
+  color:var(--glow);letter-spacing:.01em;
+}
+.hero-sub{
+  margin-top:18px;font-size:14.5px;color:rgba(245,241,232,.62);
+  line-height:2.1;letter-spacing:.01em;
+}
+.hero-meta{
+  position:absolute;bottom:34px;left:0;right:0;
+  font-family:var(--latin);font-size:11.5px;letter-spacing:.22em;
+  color:rgba(245,241,232,.34);text-transform:uppercase;
+}
+.hero-btns{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.hbtn{
+  display:inline-block;font-size:14.5px;letter-spacing:.03em;text-decoration:none;
+  padding:15px 30px;border-radius:999px;transition:transform .3s,background .3s;
+}
+.hbtn.solid{background:var(--paper);color:var(--ink)}
+.hbtn.solid:hover{background:var(--celadon-lt);transform:translateY(-2px)}
+.hbtn.ghost{border:1px solid rgba(245,241,232,.42);color:var(--paper)}
+.hbtn.ghost:hover{background:rgba(245,241,232,.1);transform:translateY(-2px)}
+
+/* ─────────── 섹션 공통 ─────────── */
+section{position:relative;z-index:2;padding:110px 24px}
+.wrap{max-width:760px;margin:0 auto}
+.wrap-wide{max-width:960px;margin:0 auto}
+.eyebrow{
+  font-family:var(--latin);font-size:12px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:14px;margin-bottom:22px;
+}
+.eyebrow::after{content:'';flex:1;height:1px;background:var(--line)}
+.on-ink .eyebrow::after{background:var(--line-lt)}
+h2{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(25px,3.6vw,36px);line-height:1.6;letter-spacing:-.02em;
+  margin-bottom:26px;
+}
+h3{
+  font-family:var(--serif);font-weight:400;font-size:20px;
+  line-height:1.7;margin-bottom:14px;
+}
+p{font-size:15.5px;line-height:2.15;color:#3A4741;margin-bottom:20px}
+.on-ink{background:var(--ink);color:var(--paper)}
+.on-ink p{color:rgba(245,241,232,.72)}
+.on-ink h2,.on-ink h3{color:var(--paper)}
+.lead{font-family:var(--serif);font-size:19px;line-height:1.95;color:var(--ink)}
+.on-ink .lead{color:var(--paper)}
+strong{font-weight:500;color:var(--ink)}
+.on-ink strong{color:var(--glow)}
+.quiet{font-size:13px;color:var(--ash);line-height:1.95}
+.on-ink .quiet{color:rgba(245,241,232,.45)}
+.rule{height:1px;background:var(--line);margin:64px 0}
+.on-ink .rule{background:var(--line-lt)}
+.center{text-align:center}
+
+/* ─────────── 강조 박스 ─────────── */
+.note{border-left:2px solid var(--gold);padding:24px 28px;margin:36px 0;background:rgba(176,141,91,.08)}
+.note p{margin:0}
+.note p + p{margin-top:14px}
+.on-ink .note{background:rgba(176,141,91,.12)}
+
+/* ─────────── 체크 목록 ─────────── */
+.checks{display:grid;gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.checks li{
+  list-style:none;background:var(--paper);padding:16px 4px 16px 34px;
+  font-size:15px;position:relative;
+}
+.checks li::before{
+  content:'';position:absolute;left:8px;top:25px;
+  width:9px;height:9px;border-radius:50%;
+  border:1px solid var(--celadon);
+}
+.nots{margin:14px 0 0;padding:0}
+.nots li{list-style:none;padding:11px 0 11px 20px;font-size:15px;color:var(--ash);position:relative;border-bottom:1px dashed var(--line)}
+.nots li::before{content:'—';position:absolute;left:0;color:var(--celadon-lt)}
+
+/* ─────────── 정기신 ─────────── */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:40px 0;border-top:1px solid var(--line-lt)}
+.triad div{padding:28px 20px;border-right:1px solid var(--line-lt);border-bottom:1px solid var(--line-lt)}
+.triad div:last-child{border-right:none}
+.triad b{display:block;font-family:var(--serif);font-size:21px;font-weight:400;color:var(--celadon-lt);margin-bottom:10px}
+.triad span{font-size:13.5px;line-height:1.9;color:rgba(245,241,232,.6)}
+@media(max-width:680px){.triad{grid-template-columns:1fr}.triad div{border-right:none}}
+
+/* ─────────── 변화 사례 ─────────── */
+.cases{display:grid;gap:30px;margin-top:40px}
+.case{border-left:2px solid var(--celadon);padding:4px 0 4px 26px}
+.case-h{font-family:var(--serif);font-size:17.5px;color:var(--celadon-lt);margin-bottom:4px}
+.case-who{font-size:12.5px;color:var(--ash);letter-spacing:.04em;margin-bottom:14px}
+.case p{font-size:14.5px;line-height:2.1;margin:0}
+.case p + p{margin-top:12px}
+.case .pull{
+  font-family:var(--serif);font-size:clamp(17px,2.4vw,20px);line-height:1.8;
+  color:var(--glow);letter-spacing:-.01em;
+}
+
+/* ─────────── 공간 사진 ─────────── */
+.photos{max-width:600px;margin:46px auto}
+.photos .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photos img{
+  display:block;width:100%;height:auto;
+  aspect-ratio:1/1;object-fit:cover;border-radius:3px;
+}
+.photos.tall img{aspect-ratio:4/5}
+.photos figcaption{
+  margin-top:13px;font-size:12.5px;letter-spacing:.03em;
+  line-height:1.85;color:var(--ash);
+}
+.on-ink .photos figcaption{color:rgba(245,241,232,.45)}
+@media(max-width:680px){
+  .photos{max-width:100%;margin:36px auto}
+  .photos .grid{gap:8px}
+}
+
+/* ─────────── 회원 인용 ─────────── */
+.say{border-left:2px solid var(--celadon);padding:3px 0 3px 26px;margin:30px 0}
+.say p{font-family:var(--serif);font-size:17.5px;line-height:2;margin:0;color:var(--ink)}
+.on-ink .say p{color:var(--paper)}
+.say cite{
+  display:block;margin-top:12px;font-style:normal;
+  font-size:12.5px;letter-spacing:.05em;color:var(--ash);
+}
+.on-ink .say cite{color:rgba(245,241,232,.45)}
+
+/* ─────────── 수련 일지 캡처 ─────────── */
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:34px}
+.shot{
+  position:relative;max-height:500px;overflow:hidden;cursor:pointer;
+  border:1px solid var(--line-lt);border-radius:4px;background:#c3ccd8;
+}
+.shot img{display:block;width:100%;height:auto}
+.shot::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:130px;
+  background:linear-gradient(180deg,rgba(20,32,27,0),var(--ink));
+  pointer-events:none;transition:opacity .35s;
+}
+.shot .more{
+  position:absolute;left:0;right:0;bottom:15px;text-align:center;z-index:2;
+  font-size:12.5px;letter-spacing:.06em;color:var(--celadon-lt);
+}
+.shot.open{max-height:none}
+.shot.open::after{opacity:0}
+.shot.open .more{display:none}
+@media(max-width:680px){.shots{grid-template-columns:1fr}}
+
+/* ─────────── 흐름 다이어그램 ─────────── */
+.flow{margin:44px auto 8px;max-width:330px;text-align:center}
+.flow div{
+  font-family:var(--serif);font-size:17.5px;padding:15px 10px;
+  border:1px solid var(--line);border-radius:2px;
+  background:rgba(255,255,255,.4);color:var(--ink);
+}
+.on-ink .flow div{border-color:var(--line-lt);background:rgba(245,241,232,.04);color:var(--paper)}
+.flow div.last{border-color:var(--celadon);color:var(--celadon)}
+.on-ink .flow div.last{color:var(--celadon-lt)}
+.flow i{display:block;font-style:normal;color:var(--celadon);font-size:13px;padding:7px 0}
+
+/* ─────────── 3단 ─────────── */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.step{border-top:1px solid var(--line);padding-top:18px}
+.on-ink .step{border-top-color:var(--line-lt)}
+.step b{font-family:var(--latin);font-size:13px;letter-spacing:.16em;color:var(--gold);display:block;margin-bottom:8px}
+.step h4{font-family:var(--serif);font-weight:400;font-size:17px;margin-bottom:6px}
+.on-ink .step h4{color:var(--paper)}
+.step span{font-size:13.5px;color:var(--ash);line-height:1.85}
+.on-ink .step span{color:rgba(245,241,232,.58)}
+@media(max-width:680px){.steps{grid-template-columns:1fr;gap:18px}}
+
+/* ─────────── 운영 숫자 ─────────── */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:38px}
+.facts div{background:var(--paper);padding:26px 22px}
+.facts b{display:block;font-family:var(--serif);font-size:27px;font-weight:400;color:var(--celadon);margin-bottom:5px;letter-spacing:-.01em}
+.facts span{font-size:13.5px;color:var(--ash);line-height:1.8}
+@media(max-width:600px){.facts{grid-template-columns:1fr}}
+
+/* ─────────── 두 사람 ─────────── */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:34px}
+.two .name{font-family:var(--serif);font-size:20px;margin-bottom:3px}
+.two .role{font-size:12.5px;color:var(--gold);letter-spacing:.08em;margin-bottom:14px}
+.two p{font-size:14.5px;line-height:2.05}
+@media(max-width:680px){.two{grid-template-columns:1fr;gap:30px}}
+
+/* ─────────── 가격 박스 ─────────── */
+.price{text-align:center;border:1px solid var(--line-lt);padding:38px 24px;margin-top:36px;border-radius:2px}
+.price b{display:block;font-family:var(--serif);font-size:clamp(24px,4vw,32px);color:var(--celadon-lt);font-weight:400;margin-bottom:10px;letter-spacing:.01em}
+.price p{margin:0}
+
+/* ─────────── 링크 목록 ─────────── */
+.links{list-style:none;margin-top:32px;border-top:1px solid var(--line)}
+.links li{border-bottom:1px solid var(--line)}
+.links a{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:19px 4px;text-decoration:none;color:var(--ink);font-size:15px;
+  transition:color .3s,padding .3s;
+}
+.links a:hover{color:var(--celadon);padding-left:8px}
+.links a em{font-style:normal;color:var(--ash);font-size:12.5px;text-align:right;flex-shrink:0}
+.links a:hover em{color:var(--celadon)}
+
+/* ─────────── 표 ─────────── */
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.tbl th,.tbl td{padding:13px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-weight:500;color:var(--ash);font-size:12.5px;letter-spacing:.05em}
+.tbl td.c{text-align:center}
+.tbl .time{color:var(--celadon);white-space:nowrap;font-size:13.5px}
+.on-ink .tbl th,.on-ink .tbl td{border-bottom-color:var(--line-lt)}
+.on-ink .tbl th{color:rgba(245,241,232,.52)}
+.on-ink .tbl td{color:rgba(245,241,232,.84)}
+
+/* ─────────── CTA ─────────── */
+.cta-band{background:var(--ink);color:var(--paper);text-align:center;padding:96px 24px}
+.cta-band .lead{font-family:var(--serif);font-size:clamp(21px,3.2vw,30px);line-height:1.85;color:var(--paper)}
+.btn{
+  display:inline-block;margin-top:34px;
+  font-size:14.5px;letter-spacing:.04em;text-decoration:none;
+  color:var(--ink);background:var(--paper);
+  padding:16px 38px;border-radius:999px;
+  transition:transform .3s,background .3s;
+}
+.btn:hover{transform:translateY(-2px);background:var(--celadon-lt)}
+.btn-line{background:transparent;color:var(--paper);border:1px solid rgba(245,241,232,.4)}
+.btn-line:hover{background:rgba(245,241,232,.1)}
+.btn-dark{color:var(--paper);background:var(--ink)}
+.btn-dark:hover{background:var(--celadon)}
+.btn-ink-line{background:transparent;color:var(--ink);border:1px solid rgba(20,32,27,.34)}
+.btn-ink-line:hover{background:rgba(20,32,27,.06);color:var(--ink)}
+.btn-row{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
+.btn-row .btn{margin-top:30px}
+
+/* ─────────── 푸터 ─────────── */
+footer{background:var(--ink-2);color:rgba(245,241,232,.55);padding:60px 24px 44px;text-align:center;font-size:13px;line-height:2.1}
+footer .fname{font-family:var(--serif);font-size:17px;color:var(--paper);margin-bottom:14px}
+footer .flat{font-family:var(--latin);font-size:11.5px;letter-spacing:.26em;margin-top:22px;color:rgba(245,241,232,.3)}
+footer a{color:rgba(245,241,232,.55)}
+
+/* ─────────── 모바일 하단 바 ─────────── */
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;gap:9px;
+  background:rgba(20,32,27,.92);backdrop-filter:blur(12px);
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom,0px));
+  transform:translateY(110%);transition:transform .35s ease;
+}
+.dock.on{transform:none}
+.dock a{
+  display:block;text-align:center;text-decoration:none;
+  color:var(--ink);background:var(--paper);
+  flex:1;padding:12px 10px;border-radius:999px;font-size:15.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.dock a.dico{flex:none;width:46px;height:46px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;color:var(--paper);border:1px solid rgba(245,241,232,.35)}
+@media(max-width:680px){
+  .dock{display:flex}
+  section{padding:78px 20px}
+  .thread{display:none}
+}
+
+/* 스크롤 등장 */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .breath i,.breath-core{animation:none}
+  html{scroll-behavior:auto}
+}
+a:focus-visible{outline:2px solid var(--celadon);outline-offset:3px}
+
+
+/* ═══════ 하위 페이지 전용 ═══════ */
+.nav{background:rgba(245,241,232,.92);backdrop-filter:blur(14px);padding:12px 28px;border-bottom:1px solid var(--line)}
+.nav .nav-brand{color:var(--ink)}
+.nav .nav-links a{color:var(--ash)}
+.nav .nav-links a:hover{color:var(--celadon)}
+.nav .nav-cta{border-color:var(--celadon);color:var(--celadon) !important}
+.nav .nav-menu{border-color:var(--celadon);color:var(--celadon)}
+
+.pagehead{
+  background:var(--ink);color:var(--paper);text-align:center;
+  padding:150px 24px 86px;position:relative;overflow:hidden;
+}
+.pagehead::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 30%,rgba(110,139,126,.14),transparent 62%);
+  pointer-events:none;
+}
+.pagehead .eyebrow{justify-content:center;color:var(--gold);margin-bottom:18px}
+.pagehead .eyebrow::after{display:none}
+.pagehead h1{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(27px,4.6vw,42px);line-height:1.6;letter-spacing:-.02em;
+}
+.pagehead p{margin:24px auto 0;max-width:560px;color:rgba(245,241,232,.62);font-size:15px}
+
+.backlink{
+  display:inline-block;margin-top:34px;font-size:13.5px;letter-spacing:.03em;
+  color:var(--celadon);text-decoration:none;
+}
+.backlink:hover{color:var(--ink)}
+
+/* ─────────── 9단계 · 척추 ─────────── */
+.spine{position:relative;margin-top:52px;padding-left:52px}
+.spine::before{
+  content:'';position:absolute;left:15px;top:12px;bottom:12px;width:1px;
+  background:linear-gradient(180deg,transparent,var(--celadon) 8%,var(--celadon) 92%,transparent);
+  opacity:.45;
+}
+.stage{position:relative;padding:0 0 40px}
+.stage:last-child{padding-bottom:0}
+.stage::before{
+  content:'';position:absolute;left:-42px;top:9px;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--paper);border:1px solid var(--celadon);
+  transition:background .4s,transform .4s;
+}
+.stage:hover::before{background:var(--celadon);transform:scale(1.35)}
+.stage-n{
+  font-family:var(--latin);font-size:12px;letter-spacing:.18em;
+  color:var(--gold);display:block;margin-bottom:5px;
+}
+.stage-t{font-family:var(--serif);font-size:22px;line-height:1.5}
+.stage-shift{font-size:12.5px;color:var(--celadon);letter-spacing:.05em;margin:4px 0 9px}
+.stage-d{font-size:14.5px;color:#4A554F;line-height:1.95}
+.stage-p{font-size:12.5px;color:var(--ash);margin-top:7px;line-height:1.85}
+@media(max-width:680px){
+  .spine{padding-left:38px}
+  .stage::before{left:-32px}
+  .spine::before{left:8px}
+}
+
+/* ─────────── 프로그램 카드 ─────────── */
+.prog{border-top:1px solid var(--line);padding:40px 0}
+.prog-tag{font-family:var(--latin);font-size:12px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.prog h3{margin:8px 0 16px;font-size:23px}
+.prog .meta{
+  display:inline-block;margin-top:8px;font-size:13px;color:var(--celadon);
+  border:1px solid var(--celadon);border-radius:999px;padding:6px 16px;
+}
+
+/* ─────────── 요금표 ─────────── */
+.plan{text-align:center;font-family:var(--latin);font-size:20px;color:var(--gold);letter-spacing:.06em}
+.tbl tr.total td{border-bottom:none;padding-top:18px;font-weight:500;color:var(--ink)}
+.tbl tr.sub td{border-bottom:none;padding:2px 10px;color:var(--ash);font-size:12.5px}
+.dot{color:var(--celadon);font-size:15px}
+.on-ink .tbl th,.on-ink .tbl td{border-bottom-color:var(--line-lt)}
+.on-ink .tbl th{color:rgba(245,241,232,.52)}
+.on-ink .tbl td{color:rgba(245,241,232,.84)}
+.on-ink .tbl tr.total td{color:var(--paper)}
+.on-ink .tbl tr.sub td{color:rgba(245,241,232,.55)}
+
+/* ─────────── 걱정 나열 ─────────── */
+.worry{list-style:none;margin:30px 0 0;padding:0}
+.worry li{
+  position:relative;padding:17px 0 17px 28px;
+  font-family:var(--serif);font-size:17px;line-height:1.85;
+  color:var(--ink);border-bottom:1px solid var(--line);
+}
+.worry li::before{
+  content:'“';position:absolute;left:0;top:14px;
+  font-family:var(--serif);font-size:22px;color:var(--celadon);
+}
+.on-ink .worry li{color:var(--paper);border-bottom-color:var(--line-lt)}
+
+/* ─────────── 60분 흐름 ─────────── */
+.flowtbl{width:100%;border-collapse:collapse;margin-top:30px}
+.flowtbl td{padding:18px 10px;border-bottom:1px solid var(--line-lt);vertical-align:top}
+.flowtbl td.m{
+  white-space:nowrap;width:74px;font-family:var(--latin);font-size:17px;
+  letter-spacing:.04em;color:var(--gold);
+}
+.flowtbl b{display:block;font-family:var(--serif);font-weight:400;font-size:17.5px;color:var(--paper);margin-bottom:5px}
+.flowtbl span{font-size:14px;line-height:1.95;color:rgba(245,241,232,.62)}
+
+/* 모바일용 요금 카드 */
+.plancards{display:none;margin-top:32px}
+.plancard{border:1px solid var(--line-lt);padding:24px 22px;margin-bottom:14px;border-radius:2px}
+.plancard .pn{font-family:var(--latin);font-size:24px;letter-spacing:.06em;color:var(--gold);display:block;margin-bottom:10px}
+.plancard .fee{font-family:var(--serif);font-size:23px;color:var(--paper);line-height:1.5}
+.plancard .sub{font-size:13px;color:rgba(245,241,232,.5);line-height:1.9;margin-top:4px}
+.plancard .add{font-size:13.5px;color:var(--celadon-lt);margin-top:12px;padding-top:12px;border-top:1px solid var(--line-lt)}
+.common{list-style:none;margin-top:28px;padding:0;border-top:1px solid var(--line-lt)}
+.common li{position:relative;padding:12px 0 12px 22px;font-size:14px;color:rgba(245,241,232,.72);border-bottom:1px solid var(--line-lt)}
+.common li::before{content:'●';position:absolute;left:0;color:var(--celadon);font-size:9px;top:16px}
+.common li em{font-style:normal;font-size:12.5px;color:var(--ash);display:block}
+@media(max-width:680px){
+  .fee-table{display:none}
+  .plancards{display:block}
+}
+@media(min-width:681px){
+  .common-wrap{display:none}
+}
+
+.fine{list-style:none;margin-top:28px;padding:0}
+.fine li{position:relative;padding:7px 0 7px 18px;font-size:13px;color:var(--ash);line-height:1.9}
+.fine li::before{content:'·';position:absolute;left:4px;color:var(--celadon)}
+
+
+/* ── 읽기 편한 글자 (2026-12-08 · 40·50대 휴대폰 기준) ── */
+:root{--ash:#5d584d}
+.wrap p:not([class]),section p:not([class]){font-size:16.5px}
+.quiet,.step span,.facts span,.asks em,.triad span,.links a em{font-size:15px!important}
+.case-who,.two .role,.tbl th,.tbl .time,figcaption,.photos figcaption,td.time,.say cite,.fine li,.plancard .add,.plancard .sub,.prog .meta,.stage-p,.stage-shift,.more,.backlink,.common li em,.links a em,.flow i,.tbl tr.sub td{font-size:14.5px!important}
+.eyebrow,.asks .n,.ask-all span,.step b{font-size:13px!important}
+.hbtn,.btn{font-size:15.5px!important;min-height:48px}
+.nav-menu{font-size:14px!important}
+.quiet,.fine li,.stage-p,figcaption,.say cite{color:var(--ash)}
+[class*="ink"] .quiet,.on-ink .quiet,.pagehead .quiet,.price .quiet,.common-wrap .quiet,.photos figcaption,.plancard .sub{color:rgba(245,241,232,.72)!important}
+.triad span,.step span{color:rgba(245,241,232,.8)!important}
+
+/* ── 온라인 21일 페이지 ── */
+.draft-pill{display:inline-block;margin-bottom:22px;border:1px solid rgba(176,141,91,.7);color:#d9bf94;border-radius:999px;padding:4px 14px;font-size:13px}
+.pagehead-meta{margin-top:18px!important;font-size:14.5px!important;color:var(--gold)!important;letter-spacing:.02em}
+.checks{list-style:none;padding:0;margin:26px 0 30px}
+.checks li{position:relative;padding:12px 0 12px 30px;border-bottom:1px solid var(--line);font-size:16.5px;line-height:1.75}
+.checks li::before{content:'';position:absolute;left:4px;top:21px;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--celadon)}
+.gains{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-lt);border:1px solid var(--line-lt);margin-top:34px}
+.gain{background:var(--ink);padding:26px 22px}
+.gain b{font-family:var(--latin);font-weight:400;font-size:15px;letter-spacing:.16em;color:var(--gold);display:block;margin-bottom:10px}
+.gain h4{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--paper);margin:0 0 8px}
+.gain span{font-size:15px;line-height:1.8;color:rgba(245,241,232,.78)}
+@media(max-width:600px){.gains{grid-template-columns:1fr}}
+.week{margin-top:34px;border-top:1px solid var(--ink)}
+.week-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:18px 0 6px}
+.week-h .wk{font-family:var(--latin);font-size:22px;color:var(--gold);letter-spacing:.04em}
+.week-h h3{margin:0;font-size:22px}
+.week-h em{font-style:normal;font-size:14.5px;color:var(--celadon)}
+.days{list-style:none;padding:0;margin:0}
+.days li{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.6;color:var(--ink-2)}
+.days b{flex:none;width:38px;font-weight:500;color:var(--ash);font-size:14.5px}
+.days i{margin-left:auto;font-style:normal;flex:none;font-size:14px;color:var(--ash)}
+.days u{flex:none;text-decoration:none;font-size:12.5px;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 8px}
+.howday{display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:start;margin-top:34px}
+@media(max-width:680px){.howday{grid-template-columns:1fr;gap:34px}.phone{margin:0 auto}}
+.phone{width:270px;border:9px solid #1d2c25;border-radius:34px;background:#F5F1E8;padding:18px 16px 20px;box-shadow:0 18px 40px -18px rgba(20,32,27,.45)}
+.ph-top{display:flex;justify-content:space-between;font-size:12px;color:var(--ash)}
+.ph-bar{height:4px;background:var(--line);border-radius:4px;margin:8px 0 16px;overflow:hidden}
+.ph-bar i{display:block;height:100%;background:var(--celadon)}
+.ph-day{font-family:var(--serif);font-size:18px;color:var(--ink);margin-bottom:12px}
+.ph-video{position:relative;height:130px;border-radius:10px;background:linear-gradient(160deg,#1d2c25,#3b5148);display:flex;align-items:flex-end;padding:10px 12px}
+.ph-video small{color:rgba(245,241,232,.85);font-size:12px}
+.ph-play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(245,241,232,.92)}
+.ph-play::after{content:'';position:absolute;left:18px;top:13px;border-left:12px solid #1d2c25;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.ph-q{margin-top:14px;font-size:13px;line-height:1.7;color:var(--ink-2)}
+.ph-q b{display:block;font-size:12px;color:var(--celadon);font-weight:500;margin-bottom:2px}
+.ph-q p{margin:0 0 8px}
+.ph-input{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;font-size:12.5px;color:var(--ink);font-family:var(--serif)}
+.ph-done{margin-top:12px;text-align:center;background:var(--ink);color:var(--paper);border-radius:999px;padding:9px;font-size:13px}
+.howsteps{list-style:none;counter-reset:hs;padding:0;margin:0}
+.howsteps li{counter-increment:hs;position:relative;padding:0 0 26px 44px}
+.howsteps li::before{content:counter(hs);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;border:1px solid var(--celadon);color:var(--celadon);font-size:14px;display:flex;align-items:center;justify-content:center}
+.howsteps b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;color:var(--ink);margin-bottom:4px}
+.howsteps span{font-size:15.5px;line-height:1.8;color:var(--ash)}
+.pricecard{border:1px solid var(--ink);padding:30px 26px;margin-top:30px;background:#fff}
+.pc-name{font-size:15px;color:var(--celadon)}
+.pc-fee{font-family:var(--serif);font-size:36px;color:var(--ink);margin:6px 0 18px}
+.pc-list{list-style:none;padding:0;margin:0 0 22px}
+.pc-list li{position:relative;padding:6px 0 6px 22px;font-size:15.5px;line-height:1.7}
+.pc-list li::before{content:'✓';position:absolute;left:0;color:var(--celadon)}
+.pc-beta{border-top:1px solid var(--line);padding-top:18px}
+.pc-beta b{display:block;font-family:var(--serif);font-weight:400;font-size:18px;color:var(--gold)}
+.pc-beta span{font-size:15px;color:var(--ash)}
+.pc-beta strong{color:var(--ink);font-weight:500}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;list-style:none;padding:16px 30px 16px 0;position:relative;font-family:var(--serif);font-size:18px;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:4px;top:14px;font-size:20px;color:var(--celadon)}
+.faq details[open] summary::after{content:'−'}
+.faq details p{margin:0 0 18px;font-size:16px;line-height:1.85;color:var(--ink-2)}
+.mark{display:inline-block;font-size:12.5px;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:0 8px;line-height:1.7;vertical-align:2px;font-style:normal}
+.phase{margin-top:34px;border-top:1px solid var(--ink)}
+.phase-h{display:flex;align-items:baseline;gap:12px;padding:18px 0 4px}
+.phase-h span{font-family:var(--latin);font-size:20px;color:var(--gold)}
+.phase-h h3{margin:0;font-size:21px}
+.wlist{list-style:none;padding:0;margin:0}
+.wlist li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.wlist b{flex:none;width:40px;font-weight:500;color:var(--ash);font-size:14.5px;padding-top:2px}
+.wlist strong{font-family:var(--serif);font-weight:400;font-size:17.5px;color:var(--ink)}
+.wlist em{display:block;font-style:normal;font-size:14.5px;color:var(--celadon);margin-top:3px;line-height:1.7}
+.two-price{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+@media(max-width:600px){.two-price{grid-template-columns:1fr}}
+.tp{border:1px solid var(--line-lt);padding:26px 22px}
+.tp-on{border-color:var(--gold)}
+.tp-n{display:block;font-size:14.5px;color:var(--gold)}
+.tp-fee{font-family:var(--serif);font-size:32px;color:var(--paper);margin:6px 0 14px}
+.tp ul{list-style:none;padding:0;margin:0}
+.tp li{position:relative;padding:5px 0 5px 20px;font-size:15px;line-height:1.7;color:rgba(245,241,232,.82)}
+.tp li::before{content:'✓';position:absolute;left:0;color:var(--celadon-lt)}
+.try{margin-top:28px;text-align:center}
+
+/* 공통 바닥글·메뉴 연락처 */
+.sfoot{background:#14201B;border-top:1px solid rgba(245,241,232,.1);word-break:keep-all;color:rgba(245,241,232,.72);text-align:center;padding:56px 22px calc(40px + env(safe-area-inset-bottom,0px));font-family:'Noto Sans KR',sans-serif;font-size:14.5px;line-height:1.9;margin:0}
+.sfoot-name{font-family:'Gowun Batang',serif;font-size:17px;color:#F5F1E8;margin-bottom:12px}
+.sfoot p{margin:0;font-size:14.5px;color:rgba(245,241,232,.72)}
+.sfoot a{color:rgba(245,241,232,.9);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(245,241,232,.35)}
+.sfoot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:22px auto 0;max-width:340px;padding-top:20px;border-top:1px solid rgba(245,241,232,.12)}
+.sfoot-links a{text-decoration:none;font-size:14.5px}
+.sfoot-latin{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:.24em;margin-top:24px;color:rgba(245,241,232,.38)}
+.sfoot-latin a{color:inherit;text-decoration:none}
+.mnav-contact{display:flex;justify-content:center;gap:24px;margin-top:20px;font-size:15px}.mnav-contact a{color:inherit;opacity:.85;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(245,241,232,.35)}
+</style>
+</head>
+<body>
+
+<div class="thread" id="thread"></div>
+
+<nav class="nav" id="nav">
+  <a href="/" class="nav-brand" style="text-decoration:none">선한인연 선한명상</a>
+  <div class="nav-links">
+    <a href="/#about">명상이란</a>
+    <a href="/nine/">9단계</a>
+    <a href="/#leaders">지도자</a>
+    <a href="/academy/" class="nav-acad"><span class="m-hide">명상</span>아카데미</a>
+    <a href="/start/" class="nav-cta">처음 오시는 분</a>
+    <button class="nav-menu" type="button" aria-expanded="false" aria-controls="mnav"><span aria-hidden="true">☰</span> 메뉴</button>
+  </div>
+</nav>
+<!-- 모바일 전체 메뉴 -->
+<div class="mnav" id="mnav" hidden>
+  <div class="mnav-in">
+    <div class="mnav-top"><span class="mnav-brand">선한인연 선한명상</span><button class="mnav-close" type="button">닫기 ✕</button></div>
+    <ul>
+      <li><a href="/#about">명상이란</a></li>
+      <li><a href="/#stories">회원 이야기</a></li>
+      <li><a href="/#path">수련 과정</a></li>
+      <li><a href="/#leaders">지도자</a></li>
+      <li><a href="/nine/">9단계</a></li>
+      <li><a href="/program/">수련 과정과 비용</a></li>
+      <li><a href="/check/">셀프체크</a></li>
+      <li><a href="/academy/">명상아카데미</a></li>
+      <li><a href="/qa/">명상 질문 모음</a></li>
+    </ul>
+    <a class="mnav-cta" href="/start/">처음 오시는 분</a>
+    <div class="mnav-contact"><a href="tel:01052997596">전화 010-5299-7596</a><a href="https://talk.naver.com/profile/wv7dnrm" target="_blank" rel="noopener">네이버 톡톡</a></div>
+  </div>
+</div>
+<script>(function(){var b=document.querySelector(".nav-menu"),p=document.getElementById("mnav");if(!b||!p)return;function o(){p.hidden=false;b.setAttribute("aria-expanded","true");document.documentElement.style.overflow="hidden";}function c(){p.hidden=true;b.setAttribute("aria-expanded","false");document.documentElement.style.overflow="";}b.addEventListener("click",o);p.querySelector(".mnav-close").addEventListener("click",c);p.querySelectorAll("a").forEach(function(a){a.addEventListener("click",c)});document.addEventListener("keydown",function(e){if(e.key==="Escape")c()});})();</script>
+
+
+<header class="pagehead">
+  <div class="draft-pill">준비 중인 미리보기 · 결제 전</div>
+  <div class="eyebrow">Online · 12 Weeks</div>
+  <h1>12주 무의식 정화 과정</h1>
+  <p>
+    한 주에 한 언어씩 몸으로 익히며,<br>
+    마음에서 올라오는 것을 알아차리고 이름 붙이는 온라인 과정입니다.
+  </p>
+  <p class="pagehead-meta">하루 20~30분 · 매주 영상 한 편, 안내 글, 실습, 명상 일지</p>
+</header>
+
+<!-- ══════════ 왜 12주인가 ══════════ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">왜 12주인가</div>
+    <h2 class="rv">수련하는 사람이 지나는<br>고비는 비슷한 순서로 옵니다</h2>
+    <p class="rv">
+      선한명상은 회원 열 분이 4~5년 동안 남긴 1:1 수련 기록을 다시 읽었습니다.
+      몸의 감각이 처음 살아나는 때, 하기 싫어지는 때, 아무것도 올라오지 않는 때, 좋아졌다가 다시 무너지는 때가
+      사람은 달라도 비슷한 순서로 찾아왔습니다.
+    </p>
+    <p class="rv">
+      12주 과정은 이 순서를 따라 짰습니다. 고비가 오기 한 주 전에 미리 알려 드리고,
+      그 주에 맞는 수련과 실습을 드립니다. 고비를 혼자 만나면 그만두게 되지만,
+      <strong>올 줄 알고 만나면 지나갈 수 있습니다.</strong>
+    </p>
+  </div>
+</section>
+
+<!-- ══════════ 한 주의 구성 ══════════ -->
+<section class="on-ink">
+  <div class="wrap">
+    <div class="eyebrow rv">한 주의 구성</div>
+    <h2 class="rv">매주 네 가지가 열립니다</h2>
+    <div class="gains rv">
+      <div class="gain"><b>01</b><h4>몸 수련 영상</h4><span>아홉 언어 가운데 그 주의 언어를 서서, 앉아서 몸으로 익힙니다. 하루 11~26분.</span></div>
+      <div class="gain"><b>02</b><h4>그 주의 안내 글</h4><span>이번 주에 마음에서 무엇이 올라올 수 있는지, 그때 어떻게 하면 되는지 미리 읽습니다.</span></div>
+      <div class="gain"><b>03</b><h4>말과 글로 하는 실습</h4><span>감정에 이름 붙이기, 주어를 '나'로 바꾸기처럼 일상에서 하는 짧은 실습입니다.</span></div>
+      <div class="gain"><b>04</b><h4>명상 일지</h4><span>매일 세 줄을 적습니다. 피드백을 고르시면 지도자가 주 1회 일지에 답장합니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 12주 흐름 ══════════ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">12주 흐름</div>
+    <h2 class="rv">몸에서 시작해 마음으로</h2>
+    <p class="rv">
+      1주에서 4주는 몸의 감각을 살리고 리듬을 세웁니다. 5주부터는 마음에서 올라오는 것에 이름을 붙이고,
+      9주 뒤로는 고비를 지나 내 리듬으로 걷는 법을 익힙니다.
+      <span class="mark">고비</span> 표시가 있는 주에는 미리 안내를 드립니다.
+    </p>
+
+    <div class="phase rv">
+      <div class="phase-h"><span>1~4주</span><h3>몸으로 돌아오기</h3></div>
+      <ol class="wlist">
+        <li><b>1주</b><div><strong>몸으로 돌아오는 첫 주</strong><em>깨어난다 · 아침 천장 보기, 자연호흡 바라보기</em></div></li>
+        <li><b>2주</b><div><strong>자세로 앉고, 몸으로 걷기</strong><em>풀려나간다 · 관절 열기 · 좌선 자세, 걷기</em></div></li>
+        <li><b>3주</b><div><strong>하기 싫은 마음</strong> <span class="mark">고비</span><em>가라앉는다 · 하기 싫은 마음 인정하기</em></div></li>
+        <li><b>4주</b><div><strong>컨디션이 아니라 리듬으로</strong><em>순환 · 관절 열기 · 몸으로 안전 입히기, 충족감 식사</em></div></li>
+      </ol>
+    </div>
+
+    <div class="phase rv">
+      <div class="phase-h"><span>5~8주</span><h3>마음에 이름 붙이기</h3></div>
+      <ol class="wlist">
+        <li><b>5주</b><div><strong>감정에 이름 붙이기</strong><em>기다린다 · 감정 이름 붙이기</em></div></li>
+        <li><b>6주</b><div><strong>주어를 '나'로</strong><em>바라본다 · 주어 바꾸기, 문장에 마침표 찍기</em></div></li>
+        <li><b>7주</b><div><strong>습관 문장 바꾸기</strong><em>바라본다 · 바꿔 말하기</em></div></li>
+        <li><b>8주</b><div><strong>삶에서 생긴 작은 변화</strong><em>알아차린다 · 불안에 협조하기</em></div></li>
+      </ol>
+    </div>
+
+    <div class="phase rv">
+      <div class="phase-h"><span>9~12주</span><h3>고비를 지나 내 리듬으로</h3></div>
+      <ol class="wlist">
+        <li><b>9주</b><div><strong>아무것도 안 올라올 때</strong> <span class="mark">고비</span><em>새 영상 없이 첫 수련으로 돌아가기</em></div></li>
+        <li><b>10주</b><div><strong>좋아졌다가 무너질 때</strong> <span class="mark">고비</span><em>받아들인다 · 몸으로 안전 입히기</em></div></li>
+        <li><b>11주</b><div><strong>더 깊은 곳 엿보기</strong><em>연결된다 · 답을 쓰지 않고 질문만 남기기</em></div></li>
+        <li><b>12주</b><div><strong>내 리듬으로 걷기</strong><em>스며든다 · 12주 동안의 실습에서 내 루틴 3개 고르기</em></div></li>
+      </ol>
+    </div>
+    <p class="quiet rv" style="margin-top:22px">입문 21일을 마친 분께는 1~3주가 복습이 됩니다. 같은 수련을 다시 하며 처음과 무엇이 다른지 봅니다.</p>
+  </div>
+</section>
+
+<!-- ══════════ 고비 주간 ══════════ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow rv">고비가 오는 주</div>
+    <h2 class="rv">그만두고 싶을 때를<br>미리 알고 갑니다</h2>
+    <div class="say rv">
+      <p>하기 싫은 날이 오는 것은 수련이 잘못된 것이 아니라, 수련이 시작됐다는 뜻입니다.</p>
+    </div>
+    <ul class="checks rv">
+      <li><strong>3주</strong> · 처음의 새로움이 지나고 하기 싫어지는 때입니다. 그 마음을 이기려 하지 않고 인정하는 실습을 드립니다.</li>
+      <li><strong>9주</strong> · 아무것도 올라오지 않는 것처럼 느껴지는 때입니다. 새 영상 없이 첫 수련으로 돌아가 쉬어 갑니다.</li>
+      <li><strong>10주</strong> · 좋아졌다가 다시 무너지는 때입니다. 무너짐도 지나가는 과정임을 몸으로 확인하고, 원하시면 1:1 상담으로 이어 드립니다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ 비용 ══════════ -->
+<section class="on-ink">
+  <div class="wrap">
+    <div class="eyebrow rv">비용</div>
+    <h2 class="rv">두 가지 중에 고르세요</h2>
+    <p class="rv">두 과정의 수련 영상과 안내 글, 실습은 같습니다. 다른 것은 지도자의 답장 하나입니다.</p>
+    <div class="two-price rv">
+      <div class="tp">
+        <span class="tp-n">기본</span>
+        <div class="tp-fee">39만 원</div>
+        <ul>
+          <li>12주 수련 영상과 안내 글</li>
+          <li>주차별 실습과 명상 일지</li>
+          <li>고비 주간 미리 안내</li>
+        </ul>
+      </div>
+      <div class="tp tp-on">
+        <span class="tp-n">일지 피드백 포함</span>
+        <div class="tp-fee">59만 원</div>
+        <ul>
+          <li>기본 과정 전부</li>
+          <li>지도자가 주 1회, 12주 동안 일지에 답장</li>
+          <li>고비 주간에 먼저 안부 연락</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="fine rv">
+      <li>입문 「몸에서 시작하는 21일」을 마친 분은 79,000원을 빼 드립니다.</li>
+      <li>베타 수강생께는 20% 할인해 드립니다.</li>
+      <li>환불은 결제 후 7일 안에 정해진 기준에 따라 해 드립니다. 자세한 기준은 결제 화면에 안내합니다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ 안전 ══════════ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">함께 지키는 것</div>
+    <h2 class="rv">깊은 곳은 혼자 열지 않습니다</h2>
+    <p class="rv">
+      수련하다 보면 오래 눌러 둔 감정이나 기억이 올라올 때가 있습니다.
+      이 과정은 그것을 혼자 파고들지 않도록 짰습니다. 11주에도 질문만 남기고 답은 쓰지 않습니다.
+      혼자 감당하기 어려운 것이 올라오면 언제든 톡톡으로 알려 주세요. 지도자가 직접 연락드리고, 필요하면 1:1로 이어 드립니다.
+    </p>
+    <ul class="fine rv">
+      <li>숨을 오래 참거나 몸을 크게 쓰는 수련, 단식은 넣지 않았습니다.</li>
+      <li>치료 중인 분은 주치의와 먼저 상의해 주세요.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ 자주 묻는 것 ══════════ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow rv">자주 묻는 것</div>
+    <h2 class="rv">시작하기 전에</h2>
+    <div class="faq rv">
+      <details><summary>입문 21일을 안 하고 바로 시작해도 되나요?</summary>
+        <p>네. 1~3주가 입문 과정의 수련을 다시 다루기 때문에 처음이어도 따라오실 수 있습니다. 명상이 아주 처음이라면 21일부터 하시길 권합니다.</p></details>
+      <details><summary>하루에 얼마나 걸리나요?</summary>
+        <p>영상 수련 11~26분에 일지 세 줄을 더해 20~30분 정도입니다. 말과 글로 하는 실습은 일상 속에서 합니다.</p></details>
+      <details><summary>일지 피드백은 어떻게 받나요?</summary>
+        <p>매일 쓴 일지를 지도자가 한 주에 한 번 읽고 답장을 남깁니다. 같은 자리에서 오래 수련해 온 지도자가 직접 씁니다.</p></details>
+      <details><summary>무의식 정화라는 말이 어렵게 느껴집니다</summary>
+        <p>평소 알아차리지 못한 채 반복하던 몸의 긴장과 말버릇, 감정의 패턴을 하나씩 알아차리고 내려놓는 과정을 그렇게 부릅니다. 특별한 체험을 목표로 하지 않습니다.</p></details>
+      <details><summary>12주 뒤에는 무엇을 하나요?</summary>
+        <p>12주 동안 익힌 실습 가운데 내 루틴 세 가지를 골라 이어 갑니다. 더 깊이 공부하고 싶은 분께는 다음 과정과 1:1 명상심리코칭, 센터의 명상 아카데미를 안내해 드립니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="wrap">
+    <p class="lead">
+      올 줄 알고 만나면,<br>
+      고비는 지나갈 수 있습니다.
+    </p>
+    <div class="btn-row">
+      <a href="https://talk.naver.com/profile/wv7dnrm" class="btn" target="_blank" rel="noopener">12주 과정 대기 신청 · 네이버 톡톡</a>
+      <a href="/online/21days/" class="btn btn-line">입문 21일부터 보기</a>
+    </div>
+    <p class="quiet" style="margin-top:18px">톡톡에 「12주 대기 신청」이라고 남겨 주세요 · 전화 010-5299-7596</p>
+  </div>
+</div>
+
+
+<footer class="sfoot">
+  <div class="sfoot-name">선한인연 선한명상 명상컨텐츠 연구소</div>
+  <p>서울 광진구 아차산로78길 43 리버리치빌 503호<br>
+  대표번호 <a href="tel:01052997596">010-5299-7596</a> · <a href="https://talk.naver.com/profile/wv7dnrm" target="_blank" rel="noopener">네이버 톡톡</a><br>
+  대표 박선정</p>
+  <nav class="sfoot-links" aria-label="바닥 메뉴"><a href="/start/">처음 오시는 분</a><a href="/program/">수련 과정과 비용</a><a href="/qa/">명상 질문 모음</a><a href="/academy/">명상아카데미</a></nav>
+  <div class="sfoot-latin">SEONHANMIND · SEOUL · 2026 · <a href="/llms.txt">llms.txt</a></div>
+</footer>
+
+<div class="dock">
+  <a class="dico" href="tel:01052997596" aria-label="전화 상담 010-5299-7596"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+  <a class="dico" href="https://talk.naver.com/profile/wv7dnrm" target="_blank" rel="noopener" aria-label="네이버 톡톡 상담"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.4 4.7 3.6 6.2L5 21l4-2.2c1 .2 2 .3 3 .3 5.5 0 10-3.6 10-8S17.5 3 12 3zm-4 9.3a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></svg></a>
+  <a href="https://talk.naver.com/profile/wv7dnrm" target="_blank" rel="noopener">12주 대기 신청 · 톡톡</a>
+</div>
+<script>(function(){var k=document.querySelector(".dock");if(!k)return;var c=document.querySelector(".cta-band");function u(){var v=c&&c.getBoundingClientRect().top<innerHeight;k.classList.toggle("on",scrollY>innerHeight*.6&&!v)}addEventListener("scroll",u,{passive:true});u();})();</script>
+
+<script>
+(function(){
+  var thread=document.getElementById('thread');
+  var darks=[].slice.call(document.querySelectorAll('.on-ink, .cta-band, .pagehead, footer'));
+  function threadTone(){
+    var mid=window.scrollY+window.innerHeight/2, on=false;
+    darks.forEach(function(d){
+      var r=d.getBoundingClientRect(), t=r.top+window.scrollY, b=t+r.height;
+      if(mid>=t&&mid<=b) on=true;
+    });
+    thread.classList.toggle('on-ink',on);
+  }
+  window.addEventListener('scroll',threadTone,{passive:true}); threadTone();
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+  }
+})();
+</script>
+
+
+<!-- ── PC에서 문자 링크를 눌렀을 때: 앱 선택 창 대신 번호 복사 ── -->
+<style>
+#smsToast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(14px);
+  z-index:9999;opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s ease;
+  background:#14201B;color:#F5F1E8;font-size:14px;line-height:1.7;letter-spacing:.01em;
+  padding:14px 22px;border-radius:999px;box-shadow:0 8px 28px rgba(20,32,27,.24);
+  font-family:'Noto Sans KR',sans-serif;font-weight:300;text-align:center;max-width:90vw}
+#smsToast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#smsToast b{font-weight:500;color:#A7E8BF}
+</style>
+<div id="smsToast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var TEL='010-5299-7596', RAW='01052997596';
+  var isMobile=/Android|iPhone|iPad|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent);
+  if(isMobile) return;                     // 휴대폰은 그대로 문자 앱이 열린다
+
+  var toast=document.getElementById('smsToast'), timer;
+  function say(html){
+    toast.innerHTML=html; toast.classList.add('on');
+    clearTimeout(timer); timer=setTimeout(function(){toast.classList.remove('on')},3200);
+  }
+  function copy(text){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){return true}).catch(function(){return false});
+    }
+    try{
+      var t=document.createElement('textarea'); t.value=text;
+      t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t);
+      t.select(); var ok=document.execCommand('copy'); document.body.removeChild(t);
+      return Promise.resolve(ok);
+    }catch(e){ return Promise.resolve(false); }
+  }
+
+  // 버튼 글자는 그대로 두고, 눌렀을 때만 번호를 복사해 준다
+  var links=[].slice.call(document.querySelectorAll('a[href^="sms:"], a[href^="tel:"]'));
+  links.forEach(function(a){
+    var isTel = a.getAttribute('href').indexOf('tel:')===0;
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      copy(RAW).then(function(ok){
+        if(!ok){ say('문자 · 전화 <b>'+TEL+'</b>'); return; }
+        say(isTel ? '<b>'+TEL+'</b> — 번호를 복사했습니다. 이 번호로 전화 주세요.'
+                  : '<b>'+TEL+'</b> — 번호를 복사했습니다. 휴대폰에서 문자 주세요.');
+      });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
