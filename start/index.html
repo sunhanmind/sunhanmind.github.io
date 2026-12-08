@@ -534,6 +534,19 @@ a:focus-visible{outline:2px solid var(--celadon);outline-offset:3px}
 .fine li{position:relative;padding:7px 0 7px 18px;font-size:13px;color:var(--ash);line-height:1.9}
 .fine li::before{content:'·';position:absolute;left:4px;color:var(--celadon)}
 
+
+/* ── 읽기 편한 글자 (2026-12-08 · 40·50대 휴대폰 기준) ── */
+:root{--ash:#5d584d}
+.wrap p:not([class]),section p:not([class]){font-size:16.5px}
+.quiet,.step span,.facts span,.asks em,.triad span,.links a em{font-size:15px!important}
+.case-who,.two .role,.tbl th,.tbl .time,figcaption,.photos figcaption,td.time,.say cite,.fine li,.plancard .add,.plancard .sub,.prog .meta,.stage-p,.stage-shift,.more,.backlink,.common li em,.links a em,.flow i,.tbl tr.sub td{font-size:14.5px!important}
+.eyebrow,.asks .n,.ask-all span,.step b{font-size:13px!important}
+.hbtn,.btn{font-size:15.5px!important;min-height:48px}
+.nav-menu{font-size:14px!important}
+.quiet,.fine li,.stage-p,figcaption,.say cite{color:var(--ash)}
+[class*="ink"] .quiet,.on-ink .quiet,.pagehead .quiet,.price .quiet,.common-wrap .quiet,.photos figcaption,.plancard .sub{color:rgba(245,241,232,.72)!important}
+.triad span,.step span{color:rgba(245,241,232,.8)!important}
+
 /* 공통 바닥글·메뉴 연락처 */
 .sfoot{background:#14201B;border-top:1px solid rgba(245,241,232,.1);word-break:keep-all;color:rgba(245,241,232,.72);text-align:center;padding:56px 22px calc(40px + env(safe-area-inset-bottom,0px));font-family:'Noto Sans KR',sans-serif;font-size:14.5px;line-height:1.9;margin:0}
 .sfoot-name{font-family:'Gowun Batang',serif;font-size:17px;color:#F5F1E8;margin-bottom:12px}
