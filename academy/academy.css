@@ -1,5 +1,6 @@
 /* 선한명상 아카데미 — seonhan.kr 디자인 체계(먹·한지·청자·금)를 그대로 따름.
    레이아웃: 한지 위 한 줄 읽기 폭(36em), 섹션은 가는 선으로만 나눔. 사이트와 같은 단일 밝은 테마. */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap");
 :root{
   --ink:#14201B; --ink-2:#1D2C25;
   --paper:#F5F1E8; --paper-2:#EDE7DA; --paper-3:#E4DCCB;
