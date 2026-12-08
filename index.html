@@ -409,7 +409,7 @@ footer a{color:rgba(245,241,232,.55)}
 .dock a{
   display:block;text-align:center;text-decoration:none;
   color:var(--ink);background:var(--paper);
-  flex:1;padding:12px 10px;border-radius:999px;font-size:15.5px;font-weight:500;
+  flex:1;padding:12px 10px;border-radius:999px;font-size:15.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .dock a.dico{flex:none;width:46px;height:46px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;color:var(--paper);border:1px solid rgba(245,241,232,.35)}
 @media(max-width:680px){
@@ -1074,7 +1074,7 @@ footer{color:rgba(245,241,232,.72)!important}
 <div class="dock">
   <a class="dico" href="tel:01052997596" aria-label="전화 상담 010-5299-7596"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
   <a class="dico" href="https://talk.naver.com/profile/wv7dnrm" target="_blank" rel="noopener" aria-label="네이버 톡톡 상담"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.4 4.7 3.6 6.2L5 21l4-2.2c1 .2 2 .3 3 .3 5.5 0 10-3.6 10-8S17.5 3 12 3zm-4 9.3a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></svg></a>
-  <a href="/start/">처음 1:1 명상 경험하기 · 60분</a>
+  <a href="/start/">처음 1:1 명상 · 60분</a>
 </div>
 <script>(function(){var k=document.querySelector(".dock");if(!k)return;var c=document.querySelector(".cta-band");function u(){var v=c&&c.getBoundingClientRect().top<innerHeight;k.classList.toggle("on",scrollY>innerHeight*.6&&!v)}addEventListener("scroll",u,{passive:true});u();})();</script>
 
