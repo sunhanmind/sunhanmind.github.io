@@ -205,13 +205,14 @@ function drawQ(){
 let finished=false, tick=null;
 function drawPoster(){
   const sc=$("screen");
-  if(!Q.length){sc.classList.remove("has");sc.classList.add("empty");
+  if(!Q.length){if(player){try{player.destroy()}catch(e){}player=null;cued=null}sc.classList.remove("has");sc.classList.add("empty");
     const P=[[0,"pri"],[3,""]].map(([k,c])=>`<button class="${c}" data-q="${k}">${PRE[k].lv} ${mins(PRE[k].ids.reduce((a,id)=>a+BY[id][4],0))}분으로 시작<small>${esc(PRE[k].t)}</small></button>`).join("");
     sc.innerHTML=`<div class="hello"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#fig"/><circle class="br" cx="100" cy="118" r="34" fill="url(#gl)"/></svg><div><h2>오늘은 어떤 수련을 할까요</h2><p>예시를 고르면 40분 수련이 바로 담깁니다. 영상이 끝나면 다음 영상이 저절로 이어집니다.</p><div class="qs">${P}<button data-q="lib">서재에서 직접 고르기<small>정심경 · 삼일심경 · 몸 풀기</small></button></div></div></div>`;
     sc.onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;if(b.dataset.q==="lib"){$("lib").scrollIntoView({behavior:"smooth"});return}const k=+b.dataset.q;setQ(PRE[k].ids,PRE[k].t);$("play").click()};
     return}
   sc.classList.remove("empty");sc.onclick=null;
   sc.classList.add("has");
+  if(apiReady){loaded=0;if(player&&player.cueVideoById){if(cued!==Q[0]){player.cueVideoById(Q[0]);cued=Q[0]}}else{sc.innerHTML='<div id="yt"></div>';makePlayer(Q[0],0,false)}return}
   sc.innerHTML=`<img class="poster" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(Q[0])}/hqdefault.jpg"><button class="bigplay" id="bp"><span class="c"></span><b>${mins(Q.reduce((a,id)=>a+BY[id][4],0))}분 수련 시작</b></button>`;
   $("bp").onclick=()=>$("play").click();
 }
@@ -254,15 +255,23 @@ function drawLib(){
 }
 $("tabs").addEventListener("click",e=>{const t=e.target.dataset.t;if(t){tab=t;drawLib()}});
 $("list").addEventListener("click",e=>{const a=e.target.dataset.a;if(a){Q.push(a);finished=false;drawQ();save();$("msg").textContent=`「${label(BY[a])}」을 담았습니다. 지금 ${mins(Q.reduce((s,id)=>s+BY[id][4],0))}분입니다.`}});
+let loaded=0,cued=null;
+function makePlayer(id,off,auto){
+  cued=id;
+  player=new YT.Player("yt",{host:"https://www.youtube-nocookie.com",videoId:id,playerVars:{rel:0,modestbranding:1,playsinline:1,autoplay:auto?1:0,start:Math.floor(off)},
+    events:{onReady:e=>{if(auto)e.target.playVideo()},onStateChange:onState}});
+}
+function onState(e){
+  if(e.data===1&&cur!==loaded){cur=loaded;finished=false;document.body.classList.add("playing");$("now").hidden=false;drawCuts();drawQ();$("msg").textContent="";clearInterval(tick);tick=setInterval(progress,1000)}
+  if(e.data===0)playAt(cur+1);
+}
 function playAt(i,off=0){
   if(i>=Q.length){finish();return}
-  cur=i;drawQ();document.body.classList.add("playing");$("now").hidden=false;drawCuts();
-  if(player&&player.loadVideoById){player.loadVideoById({videoId:Q[i],startSeconds:off});return}
-  $("screen").classList.remove("empty");$("screen").classList.add("has");$("screen").onclick=null;
-  $("screen").innerHTML='<div id="yt"></div>';
-  player=new YT.Player("yt",{host:"https://www.youtube-nocookie.com",videoId:Q[i],playerVars:{rel:0,modestbranding:1,playsinline:1,autoplay:1,start:Math.floor(off)},
-    events:{onStateChange:e=>{if(e.data===0)playAt(cur+1)}}});
+  loaded=i;cur=i;drawQ();document.body.classList.add("playing");$("now").hidden=false;drawCuts();
   clearInterval(tick);tick=setInterval(progress,1000);
+  if(player&&player.loadVideoById){player.loadVideoById({videoId:Q[i],startSeconds:off});cued=Q[i];return}
+  const sc=$("screen");sc.classList.remove("empty");sc.classList.add("has");sc.onclick=null;
+  sc.innerHTML='<div id="yt"></div>';makePlayer(Q[i],off,true);
 }
 const TOT=()=>Q.reduce((a,id)=>a+BY[id][4],0);
 const clock=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
@@ -305,11 +314,13 @@ function finish(){
   drawQ();
 }
 let apiReady=false,pending=false;
-window.onYouTubeIframeAPIReady=()=>{apiReady=true;if(pending){pending=false;playAt(0)}};
+window.onYouTubeIframeAPIReady=()=>{apiReady=true;if(pending){pending=false;playAt(0)}else if(Q.length&&cur<0&&!finished)drawPoster()};
 $("play").onclick=()=>{
   if(!Q.length){$("msg").textContent="먼저 수련을 담아 주세요.";return}
   $("msg").textContent="";
-  if(apiReady)playAt(0);else{pending=true;if(!document.getElementById("ytapi")){const s=document.createElement("script");s.id="ytapi";s.src="https://www.youtube.com/iframe_api";document.body.appendChild(s)}}
+  if(!apiReady){pending=true;return}
+  if(cur<0&&player&&player.playVideo&&cued===Q[0]){loaded=0;player.playVideo();setTimeout(()=>{if(cur<0)$("msg").textContent="영상 가운데의 ▶ 버튼을 눌러도 시작됩니다."},1500)}
+  else playAt(0);
   $("stage").scrollIntoView({behavior:"smooth"});
 };
 $("share").onclick=async()=>{
@@ -322,6 +333,7 @@ const qs=new URLSearchParams(location.search);
 if(qs.get("r")){setQ(qs.get("r").split(","),qs.get("n")||"")}
 else{try{const s=JSON.parse(localStorage.getItem("seonhan-q")||"null");if(s)setQ(s.Q||[],s.name||"")}catch(e){}}
 drawQ();drawLib();
+{const a=document.createElement("script");a.id="ytapi";a.src="https://www.youtube.com/iframe_api";document.body.appendChild(a)}
 }
 </script>
 </body>
