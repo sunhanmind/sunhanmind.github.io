@@ -195,7 +195,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const save=()=>{try{localStorage.setItem("seonhan-q",JSON.stringify({Q,name}))}catch(e){}};
 function drawQ(){
-  $("queue").innerHTML=Q.length?Q.map((id,i)=>`<li class="${i===cur?"on":""}"><span class="n">${i+1}</span><span class="t">${esc(label(BY[id]))}</span><span class="d">${mins(BY[id][4])}분</span><button data-u="${i}" aria-label="위로" ${i?"":"disabled"}>↑</button><button data-w="${i}" aria-label="아래로" ${i<Q.length-1?"":"disabled"}>↓</button><button data-x="${i}" aria-label="빼기">✕</button></li>`).join(""):`<li class="empty">아직 담은 수련이 없습니다. 왼쪽에서 예시를 고르거나 서재에서 담아 보세요.</li>`;
+  $("queue").innerHTML=Q.length?Q.map((id,i)=>`<li class="${i===cur?"on":""}"><span class="n">${i+1}</span><span class="t">${esc(label(BY[id]))}</span><span class="d">${mins(BY[id][4])}분</span><button data-u="${i}" aria-label="위로" ${i?"":"disabled"}>↑</button><button data-w="${i}" aria-label="아래로" ${i<Q.length-1?"":"disabled"}>↓</button><button data-x="${i}" aria-label="빼기">✕</button></li>`).join(""):`<li class="empty">아직 담은 수련이 없습니다. 예시를 고르거나 아래 서재에서 담아 보세요.</li>`;
   const s=Q.reduce((a,id)=>a+BY[id][4],0);
   $("total").innerHTML=`${mins(s)}분<small>${Q.length}편</small>`;
   $("rtitle").textContent=name||"나의 40분";
@@ -218,12 +218,15 @@ function drawPoster(){
 function days(){try{return JSON.parse(localStorage.getItem("seonhan-log")||"[]")}catch(e){return[]}}
 function today(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function drawLog(){const L=days();const wk=L.filter(x=>Date.now()-new Date(x.t)<7*864e5);$("log").textContent=wk.length?`최근 7일 동안 ${wk.length}번, ${wk.reduce((a,x)=>a+x.m,0)}분 수련했습니다.`:""}
-function setQ(ids,n){Q=ids.filter(id=>BY[id]);name=n||"";cur=-1;drawQ();save()}
-$("queue").addEventListener("click",e=>{const d=e.target.dataset;let i;
-  if(d.x!==undefined){Q.splice(+d.x,1);if(cur>=Q.length)cur=-1}
+function stopPlay(){clearInterval(tick);if(player&&player.destroy){try{player.destroy()}catch(e){}}player=null;cur=-1;document.body.classList.remove("playing");$("now").hidden=true}
+function setQ(ids,n){if(cur>=0)stopPlay();Q=ids.filter(id=>BY[id]);name=n||"";cur=-1;finished=false;drawQ();save()}
+$("queue").addEventListener("click",e=>{const d=e.target.dataset;let i;const playingId=cur>=0?Q[cur]:null;
+  if(d.x!==undefined){if(+d.x===cur){stopPlay()}Q.splice(+d.x,1)}
   else if(d.u!==undefined){i=+d.u;[Q[i-1],Q[i]]=[Q[i],Q[i-1]]}
   else if(d.w!==undefined){i=+d.w;[Q[i+1],Q[i]]=[Q[i],Q[i+1]]}
-  else return; finished=false;drawQ();save()});
+  else return;
+  if(cur>=0){cur=Q.indexOf(playingId);if(cur<0)stopPlay();else drawCuts()}
+  finished=false;drawQ();save()});
 $("clear").onclick=()=>setQ([],"");
 $("pcards").innerHTML=PRE.map((p,i)=>`<div class="card"><span class="lv">${p.lv}</span><h3>${esc(p.t)}</h3><ol>${p.ids.map(id=>`<li>${esc(label(BY[id]))}</li>`).join("")}</ol><span class="m">${mins(p.ids.reduce((a,id)=>a+BY[id][4],0))}분</span><button data-p="${i}">이 순서로 담기</button></div>`).join("");
 $("pcards").addEventListener("click",e=>{const p=e.target.dataset.p;if(p!==undefined){setQ(PRE[p].ids,PRE[p].t);$("stage").scrollIntoView({behavior:"smooth"})}});
