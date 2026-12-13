@@ -10,6 +10,7 @@
 <style>
 :root{--ink:#14201B;--paper:#F5F1E8;--cel:#6E8B7E;--gold:#B08D5B;--line:#DDD5C5;--soft:#EAE4D6}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
 h1,h2,h3{font-family:"Gowun Batang",serif;font-weight:700;line-height:1.2;margin:0}
 button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px}
@@ -32,18 +33,33 @@ header b{font-family:"Gowun Batang",serif;font-size:19px}
 #stage{background:var(--ink);color:var(--paper);padding:28px 0 36px}
 #stage .grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:860px){#stage .grid{grid-template-columns:minmax(0,1fr)}}
-.screen{aspect-ratio:16/9;background:#0b1310;border-radius:14px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:20px}
+.screen{position:relative;aspect-ratio:16/9;background:#0b1310;border-radius:14px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:20px}
+.screen.has{padding:0}
+.screen img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.bigplay{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;color:var(--paper);min-height:0;padding:0}
+.bigplay span.c{width:84px;height:84px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(176,141,91,.25)}
+.bigplay span.c::before{content:"";border-left:26px solid #14201B;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.bigplay b{font-family:"Gowun Batang",serif;font-size:20px;text-shadow:0 1px 8px #000}
+.done{display:grid;gap:8px;place-items:center;padding:20px}
+.done h2{font-size:clamp(24px,3vw,32px)}
+.now{margin-top:12px;display:grid;gap:6px;font-size:14px}
+.now .row{display:flex;justify-content:space-between;gap:10px;opacity:.85}
+.bar{height:6px;background:#2a3a33;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width 1s linear}
+@media(max-width:860px){.playing .screenbox{position:sticky;top:0;z-index:5;background:var(--ink);padding-bottom:8px}}
 .screen iframe,#yt{width:100%;height:100%;border:0}
 .screen p{opacity:.75;max-width:30em}
 #stage h1{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 .sub{opacity:.75;margin:0 0 18px}
 .queue{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
-.queue li{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:#1c2b25;border-radius:10px;padding:10px 12px}
+.queue li{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto auto auto;gap:10px;align-items:center;background:#1c2b25;border-radius:10px;padding:10px 12px}
 .queue li.on{background:var(--cel);color:#fff}
 .queue li .n{font-family:"Gowun Batang",serif;opacity:.7}
 .queue li .t{font-size:15px}
 .queue li .d{font-size:13px;opacity:.75}
-.queue li button{min-height:36px;padding:0 10px;background:transparent;color:inherit;opacity:.7}
+.queue li button{min-height:36px;min-width:36px;padding:0 8px;background:transparent;color:inherit;opacity:.75}
+.queue li button:disabled{opacity:.2;cursor:default}
+.log{font-size:13px;opacity:.75;margin:-8px 0 14px}
 .total{font-family:"Gowun Batang",serif;font-size:30px;margin:4px 0 14px}
 .total small{font-family:"Noto Sans KR";font-size:14px;opacity:.7;margin-left:6px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
@@ -53,11 +69,12 @@ header b{font-family:"Gowun Batang",serif;font-size:19px}
 .empty{opacity:.65;font-size:15px;background:#1c2b25;border-radius:10px;padding:14px}
 </style>
 <section id="stage"><div class="wrap grid">
-  <div class="screen" id="screen"><p>오른쪽에서 오늘 할 수련을 담고 「이어서 수련 시작」을 누르세요. 영상이 끝나면 다음 영상이 바로 이어집니다.</p></div>
+  <div class="screenbox"><div class="screen" id="screen"></div><div class="now" id="now" hidden><div class="row"><span id="nowt"></span><span id="left"></span></div><div class="bar"><i id="barf"></i></div></div></div>
   <div>
     <h1 id="rtitle">나의 40분</h1>
     <p class="sub" id="rsub">관장님이 정해 준 순서대로 끊김 없이 이어서 수련합니다.</p>
     <div class="total" id="total">0분</div>
+    <p class="log" id="log"></p>
     <ul class="queue" id="queue"></ul>
     <div class="acts">
       <button class="go" id="play">이어서 수련 시작</button>
@@ -100,6 +117,8 @@ header b{font-family:"Gowun Batang",serif;font-size:19px}
 .vid .d{font-size:13px;color:#6a7a72}
 .vid button{min-height:40px;padding:0 14px;background:var(--soft);color:var(--ink);font-size:14px}
 .vid button.add{background:var(--cel);color:#fff}
+.vid button.in{background:var(--ink);color:var(--paper)}
+.vid .ty{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-right:6px;color:#6a7a72}
 </style>
 <section id="lib"><div class="wrap">
   <h2>수련 서재</h2>
@@ -148,13 +167,29 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const save=()=>{try{localStorage.setItem("seonhan-q",JSON.stringify({Q,name}))}catch(e){}};
 function drawQ(){
-  $("queue").innerHTML=Q.length?Q.map((id,i)=>`<li class="${i===cur?"on":""}"><span class="n">${i+1}</span><span class="t">${esc(label(BY[id]))}</span><span class="d">${mins(BY[id][4])}분</span><button data-x="${i}" aria-label="빼기">빼기</button></li>`).join(""):`<li class="empty">아직 담은 수련이 없습니다. 아래 예시나 서재에서 담아 보세요.</li>`;
+  $("queue").innerHTML=Q.length?Q.map((id,i)=>`<li class="${i===cur?"on":""}"><span class="n">${i+1}</span><span class="t">${esc(label(BY[id]))}</span><span class="d">${mins(BY[id][4])}분</span><button data-u="${i}" aria-label="위로" ${i?"":"disabled"}>↑</button><button data-w="${i}" aria-label="아래로" ${i<Q.length-1?"":"disabled"}>↓</button><button data-x="${i}" aria-label="빼기">✕</button></li>`).join(""):`<li class="empty">아직 담은 수련이 없습니다. 아래 예시나 서재에서 담아 보세요.</li>`;
   const s=Q.reduce((a,id)=>a+BY[id][4],0);
   $("total").innerHTML=`${mins(s)}분<small>${Q.length}편</small>`;
   $("rtitle").textContent=name||"나의 40분";
+  drawLog(); if(cur<0&&!finished)drawPoster(); if(typeof drawLib==="function"&&$("list").innerHTML)drawLib();
 }
+let finished=false, tick=null;
+function drawPoster(){
+  const sc=$("screen");
+  if(!Q.length){sc.classList.remove("has");sc.innerHTML='<p style="opacity:.75;max-width:30em">아래 예시나 서재에서 오늘 할 수련을 담아 보세요. 담은 영상은 끝나는 대로 다음 영상이 이어집니다.</p>';return}
+  sc.classList.add("has");
+  sc.innerHTML=`<img class="poster" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(Q[0])}/hqdefault.jpg"><button class="bigplay" id="bp"><span class="c"></span><b>${mins(Q.reduce((a,id)=>a+BY[id][4],0))}분 수련 시작</b></button>`;
+  $("bp").onclick=()=>$("play").click();
+}
+function days(){try{return JSON.parse(localStorage.getItem("seonhan-log")||"[]")}catch(e){return[]}}
+function today(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function drawLog(){const L=days();const wk=L.filter(x=>Date.now()-new Date(x.t)<7*864e5);$("log").textContent=wk.length?`최근 7일 동안 ${wk.length}번, ${wk.reduce((a,x)=>a+x.m,0)}분 수련했습니다.`:""}
 function setQ(ids,n){Q=ids.filter(id=>BY[id]);name=n||"";cur=-1;drawQ();save()}
-$("queue").addEventListener("click",e=>{const x=e.target.dataset.x;if(x!==undefined){Q.splice(+x,1);if(cur>=Q.length)cur=-1;drawQ();save()}});
+$("queue").addEventListener("click",e=>{const d=e.target.dataset;let i;
+  if(d.x!==undefined){Q.splice(+d.x,1);if(cur>=Q.length)cur=-1}
+  else if(d.u!==undefined){i=+d.u;[Q[i-1],Q[i]]=[Q[i],Q[i-1]]}
+  else if(d.w!==undefined){i=+d.w;[Q[i+1],Q[i]]=[Q[i],Q[i+1]]}
+  else return; finished=false;drawQ();save()});
 $("clear").onclick=()=>setQ([],"");
 $("pcards").innerHTML=PRE.map((p,i)=>`<div class="card"><span class="lv">${p.lv}</span><h3>${esc(p.t)}</h3><ol>${p.ids.map(id=>`<li>${esc(label(BY[id]))}</li>`).join("")}</ol><span class="m">${mins(p.ids.reduce((a,id)=>a+BY[id][4],0))}분</span><button data-p="${i}">이 순서로 담기</button></div>`).join("");
 $("pcards").addEventListener("click",e=>{const p=e.target.dataset.p;if(p!==undefined){setQ(PRE[p].ids,PRE[p].t);$("stage").scrollIntoView({behavior:"smooth"})}});
@@ -164,17 +199,34 @@ function drawLib(){
   $("tabs").innerHTML=TABS.map(([k,t])=>`<button role="tab" aria-selected="${k===tab}" data-t="${k}">${t}</button>`).join("");
   const vs=V.filter(v=>v[1]===tab);
   const groups=tab==="몸"?[[0,vs]]:[...new Set(vs.map(v=>v[2]))].map(n=>[n,vs.filter(v=>v[2]===n)]);
-  $("list").innerHTML=groups.map(([n,g])=>`<div class="step"><div>${n?`<span class="k">${n}진법</span><h3>${NAMES[n]}</h3>`:`<h3>몸을 여는 수련</h3>`}</div><div class="vids">${g.map(v=>`<div class="vid"><span>${esc(v[1]==="몸"?v[3]:v[3])}</span><span class="d">${mins(v[4])}분</span><button class="add" data-a="${v[0]}">담기</button></div>`).join("")}</div></div>`).join("");
+  $("list").innerHTML=groups.map(([n,g])=>`<div class="step"><div>${n?`<span class="k">${n}진법</span><h3>${NAMES[n]}</h3>`:`<h3>몸을 여는 수련</h3>`}</div><div class="vids">${g.map(v=>`<div class="vid"><span>${v[1]==="몸"?"":`<span class="ty">${v[3].startsWith("입")?"서서":"앉아서"}</span>`}${esc(v[3])}</span><span class="d">${mins(v[4])}분</span><button class="${Q.includes(v[0])?"in":"add"}" data-a="${v[0]}">${Q.includes(v[0])?"담김 +":"담기"}</button></div>`).join("")}</div></div>`).join("");
 }
 $("tabs").addEventListener("click",e=>{const t=e.target.dataset.t;if(t){tab=t;drawLib()}});
-$("list").addEventListener("click",e=>{const a=e.target.dataset.a;if(a){Q.push(a);drawQ();save();$("msg").textContent=`「${label(BY[a])}」을 담았습니다.`}});
+$("list").addEventListener("click",e=>{const a=e.target.dataset.a;if(a){Q.push(a);finished=false;drawQ();save();$("msg").textContent=`「${label(BY[a])}」을 담았습니다. 지금 ${mins(Q.reduce((s,id)=>s+BY[id][4],0))}분입니다.`}});
 function playAt(i){
-  if(i>=Q.length){cur=-1;drawQ();$("msg").textContent="오늘 수련을 모두 마쳤습니다. 잠시 그대로 머물러 보세요.";return}
-  cur=i;drawQ();
+  if(i>=Q.length){finish();return}
+  cur=i;drawQ();document.body.classList.add("playing");$("now").hidden=false;
   if(player&&player.loadVideoById){player.loadVideoById(Q[i]);return}
   $("screen").innerHTML='<div id="yt"></div>';
   player=new YT.Player("yt",{host:"https://www.youtube-nocookie.com",videoId:Q[i],playerVars:{rel:0,modestbranding:1,playsinline:1,autoplay:1},
     events:{onStateChange:e=>{if(e.data===0)playAt(cur+1)}}});
+  clearInterval(tick);tick=setInterval(progress,1000);
+}
+function progress(){
+  if(!player||!player.getCurrentTime||cur<0)return;
+  const tot=Q.reduce((a,id)=>a+BY[id][4],0), before=Q.slice(0,cur).reduce((a,id)=>a+BY[id][4],0), t=before+(player.getCurrentTime()||0);
+  $("nowt").textContent=`${cur+1} / ${Q.length} · ${label(BY[Q[cur]])}`;
+  $("left").textContent=`남은 시간 ${Math.max(0,Math.ceil((tot-t)/60))}분`;
+  $("barf").style.width=Math.min(100,t/tot*100)+"%";
+}
+function finish(){
+  const m=mins(Q.reduce((a,id)=>a+BY[id][4],0));
+  clearInterval(tick);cur=-1;finished=true;document.body.classList.remove("playing");$("now").hidden=true;
+  try{const L=days();L.push({t:Date.now(),m});localStorage.setItem("seonhan-log",JSON.stringify(L.slice(-200)))}catch(e){}
+  if(player&&player.destroy){player.destroy();player=null}
+  $("screen").classList.remove("has");
+  $("screen").innerHTML=`<div class="done"><h2>오늘 ${m}분 수련을 마쳤습니다</h2><p style="opacity:.8;margin:0">바로 일어나지 말고, 지금 몸에 남은 느낌을 잠시 그대로 바라보세요.</p></div>`;
+  drawQ();
 }
 let apiReady=false,pending=false;
 window.onYouTubeIframeAPIReady=()=>{apiReady=true;if(pending){pending=false;playAt(0)}};
