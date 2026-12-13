@@ -44,8 +44,27 @@ header b{font-family:"Gowun Batang",serif;font-size:19px}
 .done h2{font-size:clamp(24px,3vw,32px)}
 .now{margin-top:12px;display:grid;gap:6px;font-size:14px}
 .now .row{display:flex;justify-content:space-between;gap:10px;opacity:.85}
-.bar{height:6px;background:#2a3a33;border-radius:9px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width 1s linear}
+.seek{position:relative;height:32px;display:flex;align-items:center;cursor:pointer;touch-action:none;border-radius:8px}
+.seek:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{position:relative;flex:1;height:8px;background:#2a3a33;border-radius:9px}
+.seek:hover .bar{height:10px}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold);border-radius:9px}
+.bar .knob{position:absolute;top:50%;left:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 4px rgba(176,141,91,.5)}
+.bar s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--paper);opacity:.45;border-radius:2px}
+.tip{position:absolute;bottom:34px;transform:translateX(-50%);background:var(--paper);color:var(--ink);font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.screen.empty{aspect-ratio:auto;min-height:clamp(260px,30vw,380px);padding:28px;background:radial-gradient(circle at 28% 62%,#1f3a2f 0,#0b1310 68%);text-align:start}
+.hello{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:28px;align-items:center;width:100%;max-width:640px}
+.hello svg{width:100%;height:auto}
+.hello .br{transform-origin:100px 118px;animation:br 10s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.7);opacity:.55}40%{transform:scale(1.25);opacity:1}}
+.hello h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+.hello p{opacity:.78;margin:0 0 16px;font-size:15px}
+.hello .qs{display:flex;flex-wrap:wrap;gap:8px}
+.hello .qs button{background:#1c2b25;color:var(--paper);border:1px solid #3b4d45;font-size:15px}
+.hello .qs button.pri{background:var(--gold);color:#14201B;border-color:var(--gold);font-weight:700}
+.hello .qs small{display:block;font-size:12px;opacity:.75;font-weight:400}
+.hello .qs button{min-height:52px;line-height:1.25;text-align:start;padding:6px 16px;border-radius:14px}
+@media(max-width:600px){.hello{grid-template-columns:minmax(0,1fr);gap:10px;text-align:center}.hello svg{width:120px;margin:0 auto}.hello .qs{justify-content:center}}
 @media(max-width:860px){.playing .screenbox{position:sticky;top:0;z-index:5;background:var(--ink);padding-bottom:8px}}
 .screen iframe,#yt{width:100%;height:100%;border:0}
 .screen p{opacity:.75;max-width:30em}
@@ -66,10 +85,11 @@ header b{font-family:"Gowun Batang",serif;font-size:19px}
 .go{background:var(--gold);color:#14201B;font-weight:700}
 .ghost{background:transparent;color:var(--paper);border:1px solid #3b4d45}
 .msg{font-size:13px;opacity:.8;min-height:20px;margin-top:8px}
-.empty{opacity:.65;font-size:15px;background:#1c2b25;border-radius:10px;padding:14px}
+.queue li.empty{display:block;opacity:.65;font-size:15px;background:#1c2b25;border-radius:10px;padding:14px}
+body:not(.has-q) .acts{display:none}
 </style>
 <section id="stage"><div class="wrap grid">
-  <div class="screenbox"><div class="screen" id="screen"></div><div class="now" id="now" hidden><div class="row"><span id="nowt"></span><span id="left"></span></div><div class="bar"><i id="barf"></i></div></div></div>
+  <div class="screenbox"><div class="screen" id="screen"></div><div class="now" id="now" hidden><div class="row"><span id="nowt"></span><span id="left"></span></div><div class="seek" id="seek" role="slider" tabindex="0" aria-label="수련 진행 위치. 좌우 화살표로 30초씩 옮깁니다" aria-valuemin="0"><div class="bar" id="bar"><i id="barf"></i><b class="knob" id="knob"></b></div></div></div></div>
   <div>
     <h1 id="rtitle">나의 40분</h1>
     <p class="sub" id="rsub">관장님이 정해 준 순서대로 끊김 없이 이어서 수련합니다.</p>
@@ -175,16 +195,22 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const save=()=>{try{localStorage.setItem("seonhan-q",JSON.stringify({Q,name}))}catch(e){}};
 function drawQ(){
-  $("queue").innerHTML=Q.length?Q.map((id,i)=>`<li class="${i===cur?"on":""}"><span class="n">${i+1}</span><span class="t">${esc(label(BY[id]))}</span><span class="d">${mins(BY[id][4])}분</span><button data-u="${i}" aria-label="위로" ${i?"":"disabled"}>↑</button><button data-w="${i}" aria-label="아래로" ${i<Q.length-1?"":"disabled"}>↓</button><button data-x="${i}" aria-label="빼기">✕</button></li>`).join(""):`<li class="empty">아직 담은 수련이 없습니다. 아래 예시나 서재에서 담아 보세요.</li>`;
+  $("queue").innerHTML=Q.length?Q.map((id,i)=>`<li class="${i===cur?"on":""}"><span class="n">${i+1}</span><span class="t">${esc(label(BY[id]))}</span><span class="d">${mins(BY[id][4])}분</span><button data-u="${i}" aria-label="위로" ${i?"":"disabled"}>↑</button><button data-w="${i}" aria-label="아래로" ${i<Q.length-1?"":"disabled"}>↓</button><button data-x="${i}" aria-label="빼기">✕</button></li>`).join(""):`<li class="empty">아직 담은 수련이 없습니다. 왼쪽에서 예시를 고르거나 서재에서 담아 보세요.</li>`;
   const s=Q.reduce((a,id)=>a+BY[id][4],0);
   $("total").innerHTML=`${mins(s)}분<small>${Q.length}편</small>`;
   $("rtitle").textContent=name||"나의 40분";
+  document.body.classList.toggle("has-q",Q.length>0);
   drawLog(); if(cur<0&&!finished)drawPoster(); if(typeof drawLib==="function"&&$("list").innerHTML)drawLib();
 }
 let finished=false, tick=null;
 function drawPoster(){
   const sc=$("screen");
-  if(!Q.length){sc.classList.remove("has");sc.innerHTML='<p style="opacity:.75;max-width:30em">아래 예시나 서재에서 오늘 할 수련을 담아 보세요. 담은 영상은 끝나는 대로 다음 영상이 이어집니다.</p>';return}
+  if(!Q.length){sc.classList.remove("has");sc.classList.add("empty");
+    const P=[[0,"pri"],[3,""]].map(([k,c])=>`<button class="${c}" data-q="${k}">${PRE[k].lv} ${mins(PRE[k].ids.reduce((a,id)=>a+BY[id][4],0))}분으로 시작<small>${esc(PRE[k].t)}</small></button>`).join("");
+    sc.innerHTML=`<div class="hello"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#fig"/><circle class="br" cx="100" cy="118" r="34" fill="url(#gl)"/></svg><div><h2>오늘은 어떤 수련을 할까요</h2><p>예시를 고르면 40분 수련이 바로 담깁니다. 영상이 끝나면 다음 영상이 저절로 이어집니다.</p><div class="qs">${P}<button data-q="lib">서재에서 직접 고르기<small>정심경 · 삼일심경 · 몸 풀기</small></button></div></div></div>`;
+    sc.onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;if(b.dataset.q==="lib"){$("lib").scrollIntoView({behavior:"smooth"});return}const k=+b.dataset.q;setQ(PRE[k].ids,PRE[k].t);$("play").click()};
+    return}
+  sc.classList.remove("empty");sc.onclick=null;
   sc.classList.add("has");
   sc.innerHTML=`<img class="poster" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(Q[0])}/hqdefault.jpg"><button class="bigplay" id="bp"><span class="c"></span><b>${mins(Q.reduce((a,id)=>a+BY[id][4],0))}분 수련 시작</b></button>`;
   $("bp").onclick=()=>$("play").click();
@@ -225,21 +251,46 @@ function drawLib(){
 }
 $("tabs").addEventListener("click",e=>{const t=e.target.dataset.t;if(t){tab=t;drawLib()}});
 $("list").addEventListener("click",e=>{const a=e.target.dataset.a;if(a){Q.push(a);finished=false;drawQ();save();$("msg").textContent=`「${label(BY[a])}」을 담았습니다. 지금 ${mins(Q.reduce((s,id)=>s+BY[id][4],0))}분입니다.`}});
-function playAt(i){
+function playAt(i,off=0){
   if(i>=Q.length){finish();return}
-  cur=i;drawQ();document.body.classList.add("playing");$("now").hidden=false;
-  if(player&&player.loadVideoById){player.loadVideoById(Q[i]);return}
+  cur=i;drawQ();document.body.classList.add("playing");$("now").hidden=false;drawCuts();
+  if(player&&player.loadVideoById){player.loadVideoById({videoId:Q[i],startSeconds:off});return}
+  $("screen").classList.remove("empty");$("screen").classList.add("has");$("screen").onclick=null;
   $("screen").innerHTML='<div id="yt"></div>';
-  player=new YT.Player("yt",{host:"https://www.youtube-nocookie.com",videoId:Q[i],playerVars:{rel:0,modestbranding:1,playsinline:1,autoplay:1},
+  player=new YT.Player("yt",{host:"https://www.youtube-nocookie.com",videoId:Q[i],playerVars:{rel:0,modestbranding:1,playsinline:1,autoplay:1,start:Math.floor(off)},
     events:{onStateChange:e=>{if(e.data===0)playAt(cur+1)}}});
   clearInterval(tick);tick=setInterval(progress,1000);
 }
+const TOT=()=>Q.reduce((a,id)=>a+BY[id][4],0);
+const clock=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+let dragging=false;
+function drawCuts(){const tot=TOT();let acc=0;$("bar").querySelectorAll("s").forEach(x=>x.remove());Q.slice(0,-1).forEach(id=>{acc+=BY[id][4];const m=document.createElement("s");m.style.left=(acc/tot*100)+"%";$("bar").appendChild(m)})}
+function nowT(){if(!player||!player.getCurrentTime||cur<0)return 0;return Q.slice(0,cur).reduce((a,id)=>a+BY[id][4],0)+(player.getCurrentTime()||0)}
+function paint(t){const tot=TOT(),f=Math.min(1,Math.max(0,t/tot));$("barf").style.width=f*100+"%";$("knob").style.left=f*100+"%";
+  const sk=$("seek");sk.setAttribute("aria-valuemax",Math.round(tot));sk.setAttribute("aria-valuenow",Math.round(t));sk.setAttribute("aria-valuetext",`${clock(t)} / ${clock(tot)}`);
+  $("left").textContent=`${clock(t)} / ${clock(tot)} · 남은 ${Math.max(0,Math.ceil((tot-t)/60))}분`}
 function progress(){
-  if(!player||!player.getCurrentTime||cur<0)return;
-  const tot=Q.reduce((a,id)=>a+BY[id][4],0), before=Q.slice(0,cur).reduce((a,id)=>a+BY[id][4],0), t=before+(player.getCurrentTime()||0);
+  if(!player||!player.getCurrentTime||cur<0||dragging)return;
   $("nowt").textContent=`${cur+1} / ${Q.length} · ${label(BY[Q[cur]])}`;
-  $("left").textContent=`남은 시간 ${Math.max(0,Math.ceil((tot-t)/60))}분`;
-  $("barf").style.width=Math.min(100,t/tot*100)+"%";
+  paint(nowT());
+}
+function jump(t){
+  const tot=TOT();t=Math.min(Math.max(0,t),tot-1);let i=0,acc=0;
+  while(i<Q.length-1&&acc+BY[Q[i]][4]<=t){acc+=BY[Q[i]][4];i++}
+  const off=t-acc;
+  if(i===cur&&player&&player.seekTo){player.seekTo(off,true)}else{playAt(i,off)}
+  paint(t);
+}
+{
+  const sk=$("seek");let tip=null;
+  const at=e=>{const r=$("bar").getBoundingClientRect();return Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*TOT()};
+  const showTip=(t,e)=>{if(!tip){tip=document.createElement("span");tip.className="tip";sk.appendChild(tip)}const r=$("bar").getBoundingClientRect();tip.style.left=(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*100)+"%";
+    let i=0,acc=0;while(i<Q.length-1&&acc+BY[Q[i]][4]<=t){acc+=BY[Q[i]][4];i++}tip.textContent=`${clock(t)} · ${i+1}번째 영상`};
+  sk.addEventListener("pointerdown",e=>{if(cur<0)return;dragging=true;sk.setPointerCapture(e.pointerId);const t=at(e);paint(t);showTip(t,e)});
+  sk.addEventListener("pointermove",e=>{if(cur<0)return;const t=at(e);if(dragging)paint(t);showTip(t,e)});
+  sk.addEventListener("pointerup",e=>{if(!dragging)return;dragging=false;jump(at(e))});
+  sk.addEventListener("pointerleave",()=>{if(!dragging&&tip){tip.remove();tip=null}});
+  sk.addEventListener("keydown",e=>{if(cur<0)return;const d={ArrowRight:30,ArrowLeft:-30,ArrowUp:60,ArrowDown:-60}[e.key];if(d){e.preventDefault();jump(nowT()+d)}});
 }
 function finish(){
   const m=mins(Q.reduce((a,id)=>a+BY[id][4],0));
