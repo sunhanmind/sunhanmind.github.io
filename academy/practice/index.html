@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수련장 · 선한인연 선한명상 명상아카데미</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14201B;--paper:#F5F1E8;--cel:#6E8B7E;--gold:#B08D5B;--line:#DDD5C5;--soft:#EAE4D6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
+h1,h2,h3{font-family:"Gowun Batang",serif;font-weight:700;line-height:1.2;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--ink);color:var(--paper)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+header a{color:var(--paper);text-decoration:none;opacity:.8;font-size:14px}
+header b{font-family:"Gowun Batang",serif;font-size:19px}
+</style>
+<header><div class="wrap"><b>선한명상 수련장</b><a href="/academy/">← 명상아카데미</a></div></header>
+
+<style>
+#stage{background:var(--ink);color:var(--paper);padding:28px 0 36px}
+#stage .grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){#stage .grid{grid-template-columns:minmax(0,1fr)}}
+.screen{aspect-ratio:16/9;background:#0b1310;border-radius:14px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:20px}
+.screen iframe,#yt{width:100%;height:100%;border:0}
+.screen p{opacity:.75;max-width:30em}
+#stage h1{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+.sub{opacity:.75;margin:0 0 18px}
+.queue{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.queue li{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:#1c2b25;border-radius:10px;padding:10px 12px}
+.queue li.on{background:var(--cel);color:#fff}
+.queue li .n{font-family:"Gowun Batang",serif;opacity:.7}
+.queue li .t{font-size:15px}
+.queue li .d{font-size:13px;opacity:.75}
+.queue li button{min-height:36px;padding:0 10px;background:transparent;color:inherit;opacity:.7}
+.total{font-family:"Gowun Batang",serif;font-size:30px;margin:4px 0 14px}
+.total small{font-family:"Noto Sans KR";font-size:14px;opacity:.7;margin-left:6px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.go{background:var(--gold);color:#14201B;font-weight:700}
+.ghost{background:transparent;color:var(--paper);border:1px solid #3b4d45}
+.msg{font-size:13px;opacity:.8;min-height:20px;margin-top:8px}
+.empty{opacity:.65;font-size:15px;background:#1c2b25;border-radius:10px;padding:14px}
+</style>
+<section id="stage"><div class="wrap grid">
+  <div class="screen" id="screen"><p>오른쪽에서 오늘 할 수련을 담고 「이어서 수련 시작」을 누르세요. 영상이 끝나면 다음 영상이 바로 이어집니다.</p></div>
+  <div>
+    <h1 id="rtitle">나의 40분</h1>
+    <p class="sub" id="rsub">관장님이 정해 준 순서대로 끊김 없이 이어서 수련합니다.</p>
+    <div class="total" id="total">0분</div>
+    <ul class="queue" id="queue"></ul>
+    <div class="acts">
+      <button class="go" id="play">이어서 수련 시작</button>
+      <button class="ghost" id="share">이 순서를 링크로 복사</button>
+      <button class="ghost" id="clear">비우기</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+</div></section>
+
+<style>
+#presets{padding:36px 0 8px}
+#presets h2,#lib h2{font-size:28px;margin-bottom:6px}
+.lead{margin:0 0 18px;color:#4a5a53}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .lv{font-size:13px;color:var(--cel);font-weight:700}
+.card h3{font-size:19px}
+.card ol{margin:0;padding-left:18px;font-size:14px;color:#4a5a53}
+.card .m{font-family:"Gowun Batang",serif;font-size:22px;margin-top:auto}
+.card button{background:var(--ink);color:var(--paper)}
+</style>
+<section id="presets"><div class="wrap">
+  <h2>40분 수련 예시</h2>
+  <p class="lead">초급은 정심경 위주로, 중급 이상은 정심경과 삼일심경을 섞습니다. 아래는 길이가 40분 안팎으로 맞는 예시입니다. 내게 맞는 순서는 관장님께 받으세요.</p>
+  <div class="cards" id="pcards"></div>
+</div></section>
+
+<style>
+#lib{padding:36px 0 60px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tabs button{background:var(--soft);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.step{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:8px}}
+.step h3{font-size:20px}
+.step .k{font-size:13px;color:#6a7a72}
+.vids{display:grid;gap:8px}
+.vid{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 14px}
+.vid .d{font-size:13px;color:#6a7a72}
+.vid button{min-height:40px;padding:0 14px;background:var(--soft);color:var(--ink);font-size:14px}
+.vid button.add{background:var(--cel);color:#fff}
+</style>
+<section id="lib"><div class="wrap">
+  <h2>수련 서재</h2>
+  <p class="lead">모든 수련 영상을 진법 순서대로 모았습니다. 「담기」를 누르면 위의 나의 40분에 들어갑니다.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="list"></div>
+</div></section>
+
+<footer style="background:var(--ink);color:var(--paper);padding:22px 0;font-size:13px;opacity:.95"><div class="wrap">선한인연 선한명상 · 회원 전용 수련장 · 문의는 네이버 톡톡</div></footer>
+
+<script>
+{
+const NAMES=["","깨어난다","풀려나간다","가라앉는다","기다린다","바라본다","알아차린다","받아들인다","연결된다","스며든다"];
+// [id, 분류, 진법, 이름, 초]
+const V=[
+["YeFQMj2qHBY","정",1,"입선법",699],["2GuAoksMugk","정",1,"좌선법",633],
+["U2vk4FItFH4","정",2,"입선법",637],["RHymeY3b6pM","정",2,"좌선법 #1",841],["jJM8RB_YhZQ","정",2,"좌선법 #2",1324],
+["qpPX8mSkXrI","정",3,"입선법",717],["LjXX9QiE7Zs","정",3,"좌선법",1265],
+["frrEfpP74gA","정",4,"입선법",672],["jj5ilohIYEc","정",4,"좌선법",1260],
+["5uPpaXyFrMA","정",5,"입선법",1110],["dWq1diCJXv0","정",5,"좌선법 (음)",1381],["C_qiZTo35Zo","정",5,"좌선법 #1 (양)",1282],["d7EBYPBEKdM","정",5,"좌선법 #2 (양)",1496],
+["MU4_kArBg_k","정",6,"입선법",1078],["L-6i1-_Tiks","정",6,"좌선법",1302],
+["abfApwUcZDY","정",7,"좌선법",1215],["mkw-cw1T2nA","정",8,"좌선법",1561],["s4NVPz0Lsh0","정",9,"좌선법",1032],
+["wPplyJHQpzI","삼",1,"입선법",671],["D-jxHFwuJhc","삼",1,"좌선법 #1",1209],["fO0MrbkiyDs","삼",1,"좌선법 #2",1217],
+["eq5_pYNISfs","삼",2,"입선법",1073],["MStEhj_XtwY","삼",2,"좌선법 #1",1251],["UNQ0cAaoRzw","삼",2,"좌선법 #2",1542],
+["hrANEzFWJK8","삼",3,"입선법",1268],["q_YGJNEAKq8","삼",3,"좌선법",1260],
+["OU7d28LkOtQ","삼",4,"입선법 (10분)",661],["ODJg_GOL9uk","삼",4,"입선법",1241],["AoCcAKQbCvE","삼",4,"좌선법",1259],
+["F3L7uwSj6Wo","삼",5,"좌선법",1800],["zD6chatm0m4","삼",6,"좌선법",914],["FQNqXJZdOjw","삼",7,"좌선법",1231],
+["kPRprunxP3M","몸",0,"정심경 순환공 #1",718],["aoRZNbAxwzM","몸",0,"정심경 관절공 #1",1300],["it4wegW4dYE","몸",0,"정심경 관절공 #2",1515],
+["SbaFTXJVk0k","몸",0,"삼일심경 관절공 #1",1524],["L62SPyGn0oI","몸",0,"삼일심경 관절공 #2",1511],
+["Y63EMRUgJrE","몸",0,"고관절 인지순환명상",1378],["cQ3b5Qf--bs","몸",0,"인지순환명상 좌선 40분",2340],["1UOVNLUp1fM","몸",0,"인지순환명상 40분",2705]
+];
+const BY=Object.fromEntries(V.map(v=>[v[0],v]));
+const GN={정:"정심경",삼:"삼일심경",몸:"몸 풀기"};
+const label=v=>v[1]==="몸"?v[3]:`${GN[v[1]]} ${v[2]}진법 ${NAMES[v[2]]} · ${v[3]}`;
+const mins=s=>Math.round(s/60);
+const PRE=[
+ {lv:"초급",t:"정심경 바라본다",ids:["5uPpaXyFrMA","dWq1diCJXv0"]},
+ {lv:"초급",t:"정심경 알아차린다",ids:["MU4_kArBg_k","L-6i1-_Tiks"]},
+ {lv:"초급",t:"관절공으로 열고 깨어난다",ids:["aoRZNbAxwzM","YeFQMj2qHBY","2GuAoksMugk"]},
+ {lv:"중급",t:"정심경 가라앉는다 + 삼일심경 깨어난다",ids:["LjXX9QiE7Zs","D-jxHFwuJhc"]},
+ {lv:"중급",t:"정심경 받아들인다 + 삼일심경 가라앉는다",ids:["abfApwUcZDY","q_YGJNEAKq8"]},
+ {lv:"중급",t:"정심경 깨어난다 + 삼일심경 바라본다",ids:["2GuAoksMugk","F3L7uwSj6Wo"]}
+];
+let Q=[], name="", cur=-1, player=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{try{localStorage.setItem("seonhan-q",JSON.stringify({Q,name}))}catch(e){}};
+function drawQ(){
+  $("queue").innerHTML=Q.length?Q.map((id,i)=>`<li class="${i===cur?"on":""}"><span class="n">${i+1}</span><span class="t">${esc(label(BY[id]))}</span><span class="d">${mins(BY[id][4])}분</span><button data-x="${i}" aria-label="빼기">빼기</button></li>`).join(""):`<li class="empty">아직 담은 수련이 없습니다. 아래 예시나 서재에서 담아 보세요.</li>`;
+  const s=Q.reduce((a,id)=>a+BY[id][4],0);
+  $("total").innerHTML=`${mins(s)}분<small>${Q.length}편</small>`;
+  $("rtitle").textContent=name||"나의 40분";
+}
+function setQ(ids,n){Q=ids.filter(id=>BY[id]);name=n||"";cur=-1;drawQ();save()}
+$("queue").addEventListener("click",e=>{const x=e.target.dataset.x;if(x!==undefined){Q.splice(+x,1);if(cur>=Q.length)cur=-1;drawQ();save()}});
+$("clear").onclick=()=>setQ([],"");
+$("pcards").innerHTML=PRE.map((p,i)=>`<div class="card"><span class="lv">${p.lv}</span><h3>${esc(p.t)}</h3><ol>${p.ids.map(id=>`<li>${esc(label(BY[id]))}</li>`).join("")}</ol><span class="m">${mins(p.ids.reduce((a,id)=>a+BY[id][4],0))}분</span><button data-p="${i}">이 순서로 담기</button></div>`).join("");
+$("pcards").addEventListener("click",e=>{const p=e.target.dataset.p;if(p!==undefined){setQ(PRE[p].ids,PRE[p].t);$("stage").scrollIntoView({behavior:"smooth"})}});
+const TABS=[["정","정심경"],["삼","삼일심경"],["몸","몸 풀기"]];
+let tab="정";
+function drawLib(){
+  $("tabs").innerHTML=TABS.map(([k,t])=>`<button role="tab" aria-selected="${k===tab}" data-t="${k}">${t}</button>`).join("");
+  const vs=V.filter(v=>v[1]===tab);
+  const groups=tab==="몸"?[[0,vs]]:[...new Set(vs.map(v=>v[2]))].map(n=>[n,vs.filter(v=>v[2]===n)]);
+  $("list").innerHTML=groups.map(([n,g])=>`<div class="step"><div>${n?`<span class="k">${n}진법</span><h3>${NAMES[n]}</h3>`:`<h3>몸을 여는 수련</h3>`}</div><div class="vids">${g.map(v=>`<div class="vid"><span>${esc(v[1]==="몸"?v[3]:v[3])}</span><span class="d">${mins(v[4])}분</span><button class="add" data-a="${v[0]}">담기</button></div>`).join("")}</div></div>`).join("");
+}
+$("tabs").addEventListener("click",e=>{const t=e.target.dataset.t;if(t){tab=t;drawLib()}});
+$("list").addEventListener("click",e=>{const a=e.target.dataset.a;if(a){Q.push(a);drawQ();save();$("msg").textContent=`「${label(BY[a])}」을 담았습니다.`}});
+function playAt(i){
+  if(i>=Q.length){cur=-1;drawQ();$("msg").textContent="오늘 수련을 모두 마쳤습니다. 잠시 그대로 머물러 보세요.";return}
+  cur=i;drawQ();
+  if(player&&player.loadVideoById){player.loadVideoById(Q[i]);return}
+  $("screen").innerHTML='<div id="yt"></div>';
+  player=new YT.Player("yt",{host:"https://www.youtube-nocookie.com",videoId:Q[i],playerVars:{rel:0,modestbranding:1,playsinline:1,autoplay:1},
+    events:{onStateChange:e=>{if(e.data===0)playAt(cur+1)}}});
+}
+let apiReady=false,pending=false;
+window.onYouTubeIframeAPIReady=()=>{apiReady=true;if(pending){pending=false;playAt(0)}};
+$("play").onclick=()=>{
+  if(!Q.length){$("msg").textContent="먼저 수련을 담아 주세요.";return}
+  $("msg").textContent="";
+  if(apiReady)playAt(0);else{pending=true;if(!document.getElementById("ytapi")){const s=document.createElement("script");s.id="ytapi";s.src="https://www.youtube.com/iframe_api";document.body.appendChild(s)}}
+  $("stage").scrollIntoView({behavior:"smooth"});
+};
+$("share").onclick=async()=>{
+  if(!Q.length){$("msg").textContent="먼저 수련을 담아 주세요.";return}
+  const u=new URL(location.href);u.search="";u.hash="";u.searchParams.set("r",Q.join(","));if(name)u.searchParams.set("n",name);
+  try{await navigator.clipboard.writeText(u.toString());$("msg").textContent="링크를 복사했습니다. 회원에게 보내면 이 순서 그대로 열립니다."}
+  catch(e){$("msg").textContent=u.toString()}
+};
+const qs=new URLSearchParams(location.search);
+if(qs.get("r")){setQ(qs.get("r").split(","),qs.get("n")||"")}
+else{try{const s=JSON.parse(localStorage.getItem("seonhan-q")||"null");if(s)setQ(s.Q||[],s.name||"")}catch(e){}}
+drawQ();drawLib();
+}
+</script>
+</body>
+</html>
