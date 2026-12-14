@@ -277,7 +277,7 @@ function drawLib(){
 $("tabs").addEventListener("click",e=>{const t=e.target.dataset.t;if(t){tab=t;drawLib()}});
 $("list").addEventListener("click",e=>{const a=e.target.dataset.a;if(a){Q.push(a);finished=false;drawQ();save();$("msg").textContent=`「${label(BY[a])}」을 담았습니다. 지금 ${mins(Q.reduce((s,id)=>s+BY[id][4],0))}분입니다.`}});
 // 바른 자막을 올린 영상
-const SUB=new Set(["2GuAoksMugk"]);
+const SUB=new Set(["s4NVPz0Lsh0","L-6i1-_Tiks","q_YGJNEAKq8","D-jxHFwuJhc","dWq1diCJXv0","d7EBYPBEKdM","MStEhj_XtwY","RHymeY3b6pM","F3L7uwSj6Wo","mkw-cw1T2nA","UNQ0cAaoRzw","LjXX9QiE7Zs","jJM8RB_YhZQ","zD6chatm0m4","abfApwUcZDY","2GuAoksMugk","jj5ilohIYEc","AoCcAKQbCvE","FQNqXJZdOjw","fO0MrbkiyDs","wPplyJHQpzI"]);
 let ccOn=true;try{ccOn=localStorage.getItem("seonhan-cc")!=="off"}catch(e){}
 let loaded=0,cued=null;const TOUCH=matchMedia("(pointer:coarse)").matches;if(TOUCH)document.body.classList.add("touch");
 function makePlayer(id,off,auto){
