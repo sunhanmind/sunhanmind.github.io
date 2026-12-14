@@ -53,6 +53,12 @@ header b{font-family:"Gowun Batang",serif;font-size:19px}
 #left{flex:none;white-space:nowrap}
 @media(max-width:600px){#left .rm{display:none}}
 body.touch #pp{display:none}
+.chap{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.chap b{font-weight:400;opacity:.7;margin-right:2px}
+.chap button{min-height:32px;padding:0 11px;border-radius:99px;background:transparent;color:var(--paper);border:1px solid #3b4d45;font-size:13px}
+.chap button.on{background:var(--gold);color:#14201B;border-color:var(--gold);font-weight:700}
+.vid .parts{grid-column:1/-1;font-size:12px;color:#6a7a72;margin-top:-4px}
+
 #mb{min-height:40px;padding:0 12px;background:transparent;color:var(--paper);border:1px solid #3b4d45;font-size:13px;white-space:nowrap}
 #mb[aria-pressed="true"]{background:#1c2b25;border-color:var(--gold)}
 .ment{position:relative;margin-top:6px;background:#101c17;border:1px solid #24352d;border-radius:12px;max-height:200px;overflow-y:auto;padding:8px 0;scroll-behavior:smooth;overscroll-behavior:contain}
@@ -113,7 +119,7 @@ body.touch #pp{display:none}
 body:not(.has-q) .acts{display:none}
 </style>
 <section id="stage"><div class="wrap grid">
-  <div class="screenbox"><div class="screen" id="screen"></div><div class="now" id="now" hidden><div class="row"><span id="nowt"></span><span id="left"></span></div><div class="ctl"><button id="pp" type="button">일시정지</button><button id="cc" type="button" hidden>자막 끄기</button><button id="mb" type="button" hidden>멘트 보기</button><div class="seek" id="seek" role="slider" tabindex="0" aria-label="수련 진행 위치. 좌우 화살표로 30초씩 옮깁니다" aria-valuemin="0"><div class="bar" id="bar"><i id="barf"></i><b class="knob" id="knob"></b></div></div></div><div class="ment" id="ment" hidden aria-label="수련 멘트"><ol id="mentl"></ol></div></div></div>
+  <div class="screenbox"><div class="screen" id="screen"></div><div class="now" id="now" hidden><div class="row"><span id="nowt"></span><span id="left"></span></div><div class="ctl"><button id="pp" type="button">일시정지</button><button id="cc" type="button" hidden>자막 끄기</button><button id="mb" type="button" hidden>멘트 보기</button><div class="seek" id="seek" role="slider" tabindex="0" aria-label="수련 진행 위치. 좌우 화살표로 30초씩 옮깁니다" aria-valuemin="0"><div class="bar" id="bar"><i id="barf"></i><b class="knob" id="knob"></b></div></div></div><div class="chap" id="chap" hidden></div><div class="ment" id="ment" hidden aria-label="수련 멘트"><ol id="mentl"></ol></div></div></div>
   <div>
     <h1 id="rtitle">나의 40분</h1>
     <p class="sub" id="rsub">관장님이 정해 준 순서대로 끊김 없이 이어서 수련합니다.</p>
@@ -217,6 +223,11 @@ const PRE=[
 let Q=[], name="", cur=-1, player=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CH={
+"aoRZNbAxwzM":[[0,"손·손목"],[173,"팔꿈치"],[316,"어깨"],[409,"목"],[514,"등·가슴"],[619,"허리"],[723,"고관절"],[846,"무릎"],[931,"발목"]],
+"it4wegW4dYE":[[15,"손목"],[103,"팔꿈치"],[236,"어깨"],[404,"목"],[520,"등"],[632,"허리"],[858,"고관절"],[1195,"무릎"],[1277,"발목"]],
+"SbaFTXJVk0k":[[0,"턱"],[54,"손목"],[162,"팔꿈치"],[294,"어깨"],[462,"목"],[570,"등"],[667,"가슴"],[742,"아랫배"],[886,"허리"],[1023,"고관절"],[1235,"무릎"],[1347,"발목"]],
+"L62SPyGn0oI":[[27,"턱"],[44,"손목"],[166,"팔꿈치"],[296,"어깨"],[511,"목"],[620,"등"],[778,"허리"],[1067,"고관절"],[1260,"무릎"],[1368,"발목"]]};
 const save=()=>{try{localStorage.setItem("seonhan-q",JSON.stringify({Q,name}))}catch(e){}};
 function drawQ(){
   $("queue").innerHTML=Q.length?Q.map((id,i)=>`<li class="${i===cur?"on":""}"><span class="n">${i+1}</span><span class="t">${esc(label(BY[id]))}</span><span class="d">${mins(BY[id][4])}분</span><button data-u="${i}" aria-label="위로" ${i?"":"disabled"}>↑</button><button data-w="${i}" aria-label="아래로" ${i<Q.length-1?"":"disabled"}>↓</button><button data-x="${i}" aria-label="빼기">✕</button></li>`).join(""):`<li class="empty">아직 담은 수련이 없습니다. 예시를 고르거나 아래 서재에서 담아 보세요.</li>`;
@@ -284,7 +295,7 @@ function drawLib(){
   $("tabs").innerHTML=TABS.map(([k,t])=>`<button role="tab" aria-selected="${k===tab}" data-t="${k}">${t}</button>`).join("");
   const vs=V.filter(v=>v[1]===tab);
   const groups=tab==="몸"?[[0,vs]]:[...new Set(vs.map(v=>v[2]))].map(n=>[n,vs.filter(v=>v[2]===n)]);
-  $("list").innerHTML=groups.map(([n,g])=>`<div class="step"><div>${ico(n)}<div>${n?`<span class="k">${n}진법</span><h3>${NAMES[n]}</h3>`:`<h3>몸을 여는 수련</h3>`}</div></div><div class="vids">${g.map(v=>`<div class="vid"><span>${v[1]==="몸"?"":`<span class="ty">${v[3].startsWith("입")?"서서":"앉아서"}</span>`}${esc(v[3])}</span><span class="d">${mins(v[4])}분</span><button class="${Q.includes(v[0])?"in":"add"}" data-a="${v[0]}">${Q.includes(v[0])?"담김 +":"담기"}</button></div>`).join("")}</div></div>`).join("");
+  $("list").innerHTML=groups.map(([n,g])=>`<div class="step"><div>${ico(n)}<div>${n?`<span class="k">${n}진법</span><h3>${NAMES[n]}</h3>`:`<h3>몸을 여는 수련</h3>`}</div></div><div class="vids">${g.map(v=>`<div class="vid"><span>${v[1]==="몸"?"":`<span class="ty">${v[3].startsWith("입")?"서서":"앉아서"}</span>`}${esc(v[3])}</span><span class="d">${mins(v[4])}분</span><button class="${Q.includes(v[0])?"in":"add"}" data-a="${v[0]}">${Q.includes(v[0])?"담김 +":"담기"}</button>${CH[v[0]]?`<span class="parts">부위별로 건너뛸 수 있어요 · ${CH[v[0]].map(c=>c[1]).join(" · ")}</span>`:""}</div>`).join("")}</div></div>`).join("");
 }
 $("tabs").addEventListener("click",e=>{const t=e.target.dataset.t;if(t){tab=t;drawLib()}});
 $("list").addEventListener("click",e=>{const a=e.target.dataset.a;if(a){Q.push(a);finished=false;drawQ();save();$("msg").textContent=`「${label(BY[a])}」을 담았습니다. 지금 ${mins(Q.reduce((s,id)=>s+BY[id][4],0))}분입니다.`}});
@@ -329,7 +340,7 @@ function progress(){
   const ct=player.getCurrentTime();if(ct>0)lastT=ct;
   $("nowt").textContent=`${cur+1} / ${Q.length} · ${label(BY[Q[cur]])}`;
   paint(nowT());
-  mentTick(ct>0?ct:lastT);
+  mentTick(ct>0?ct:lastT);chTick(ct>0?ct:lastT);
 }
 
 // 멘트 보기: 지금 나오는 멘트를 따라 흐르는 글
@@ -344,6 +355,14 @@ function mentTick(ct){if(!MENT){mentLoad().then(()=>mentTick(ct));return}const i
 $("mb").addEventListener("click",()=>{mentOn=!mentOn;try{localStorage.setItem("seonhan-ment",mentOn?"on":"off")}catch(e){}mentDraw();mentIdx=-1;if(player&&player.getCurrentTime)mentTick(player.getCurrentTime()||0)});
 $("ment").addEventListener("click",e=>{const li=e.target.closest("li[data-k]");if(!li||!player||!player.seekTo)return;const t=MENT[mentFor][+li.dataset.k][0];player.seekTo(Math.max(0,t-0.5),true);mentIdx=-1;mentUser=0;setTimeout(()=>mentTick(t),300)});
 ["wheel","touchstart","pointerdown"].forEach(ev=>$("ment").addEventListener(ev,()=>{mentUser=Date.now()},{passive:true}));
+
+// 부위별 구간(관절공): 재생 중 원하는 부위로 바로 이동
+let chFor=null,chIdx=-2;
+function chTick(ct){const id=Q[cur],box=$("chap"),c=CH[id];
+  if(id!==chFor){chFor=id;chIdx=-2;box.hidden=!c;box.innerHTML=c?'<b>부위로 가기</b>'+c.map((x,k)=>`<button type="button" data-c="${k}">${x[1]}</button>`).join(""):""}
+  if(!c)return;let k=-1;for(let i=0;i<c.length&&c[i][0]<=ct+0.5;i++)k=i;if(k===chIdx)return;chIdx=k;
+  box.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===k))}
+$("chap").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b||!player||!player.seekTo)return;const t=CH[chFor][+b.dataset.c][0];player.seekTo(t,true);lastT=t;chIdx=-2;chTick(t);mentIdx=-1;mentUser=0;mentTick(t)});
 function jump(t){
   const tot=TOT();t=Math.min(Math.max(0,t),tot-1);let i=0,acc=0;
   while(i<Q.length-1&&acc+BY[Q[i]][4]<=t){acc+=BY[Q[i]][4];i++}
