@@ -44,7 +44,9 @@ header b{font-family:"Gowun Batang",serif;font-size:19px}
 .done h2{font-size:clamp(24px,3vw,32px)}
 .now{margin-top:12px;display:grid;gap:6px;font-size:14px}
 .now .row{display:flex;justify-content:space-between;gap:10px;opacity:.85}
-.seek{position:relative;height:32px;display:flex;align-items:center;cursor:pointer;touch-action:none;border-radius:8px}
+.ctl{display:flex;align-items:center;gap:12px}
+#pp{min-height:40px;min-width:88px;padding:0 14px;background:#1c2b25;color:var(--paper);border:1px solid #3b4d45;font-size:14px}
+.seek{flex:1;position:relative;height:32px;display:flex;align-items:center;cursor:pointer;touch-action:none;border-radius:8px}
 .seek:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .bar{position:relative;flex:1;height:8px;background:#2a3a33;border-radius:9px}
 .seek:hover .bar{height:10px}
@@ -69,6 +71,7 @@ header b{font-family:"Gowun Batang",serif;font-size:19px}
 .screen iframe,#yt{width:100%;height:100%;border:0}
 .screen p{opacity:.75;max-width:30em}
 #stage h1{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+#stage h1.long{font-size:clamp(16px,4.3vw,21px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
 .sub{opacity:.75;margin:0 0 18px}
 .queue{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
 .queue li{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto auto auto;gap:10px;align-items:center;background:#1c2b25;border-radius:10px;padding:10px 12px}
@@ -89,7 +92,7 @@ header b{font-family:"Gowun Batang",serif;font-size:19px}
 body:not(.has-q) .acts{display:none}
 </style>
 <section id="stage"><div class="wrap grid">
-  <div class="screenbox"><div class="screen" id="screen"></div><div class="now" id="now" hidden><div class="row"><span id="nowt"></span><span id="left"></span></div><div class="seek" id="seek" role="slider" tabindex="0" aria-label="수련 진행 위치. 좌우 화살표로 30초씩 옮깁니다" aria-valuemin="0"><div class="bar" id="bar"><i id="barf"></i><b class="knob" id="knob"></b></div></div></div></div>
+  <div class="screenbox"><div class="screen" id="screen"></div><div class="now" id="now" hidden><div class="row"><span id="nowt"></span><span id="left"></span></div><div class="ctl"><button id="pp" type="button">일시정지</button><div class="seek" id="seek" role="slider" tabindex="0" aria-label="수련 진행 위치. 좌우 화살표로 30초씩 옮깁니다" aria-valuemin="0"><div class="bar" id="bar"><i id="barf"></i><b class="knob" id="knob"></b></div></div></div></div></div>
   <div>
     <h1 id="rtitle">나의 40분</h1>
     <p class="sub" id="rsub">관장님이 정해 준 순서대로 끊김 없이 이어서 수련합니다.</p>
@@ -198,7 +201,7 @@ function drawQ(){
   $("queue").innerHTML=Q.length?Q.map((id,i)=>`<li class="${i===cur?"on":""}"><span class="n">${i+1}</span><span class="t">${esc(label(BY[id]))}</span><span class="d">${mins(BY[id][4])}분</span><button data-u="${i}" aria-label="위로" ${i?"":"disabled"}>↑</button><button data-w="${i}" aria-label="아래로" ${i<Q.length-1?"":"disabled"}>↓</button><button data-x="${i}" aria-label="빼기">✕</button></li>`).join(""):`<li class="empty">아직 담은 수련이 없습니다. 예시를 고르거나 아래 서재에서 담아 보세요.</li>`;
   const s=Q.reduce((a,id)=>a+BY[id][4],0);
   $("total").innerHTML=`${mins(s)}분<small>${Q.length}편</small>`;
-  $("rtitle").textContent=name||"나의 40분";
+  $("rtitle").textContent=name||"나의 40분";$("rtitle").classList.toggle("long",(name||"").length>10);
   document.body.classList.toggle("has-q",Q.length>0);
   drawLog(); if(cur<0&&!finished)drawPoster(); if(typeof drawLib==="function"&&$("list").innerHTML)drawLib();
 }
@@ -212,7 +215,7 @@ function drawPoster(){
     return}
   sc.classList.remove("empty");sc.onclick=null;
   sc.classList.add("has");
-  if(apiReady){loaded=0;if(player&&player.cueVideoById){if(cued!==Q[0]){player.cueVideoById(Q[0]);cued=Q[0]}}else{sc.innerHTML='<div id="yt"></div>';makePlayer(Q[0],0,false)}return}
+  if(player){try{player.destroy()}catch(e){}player=null;cued=null}
   sc.innerHTML=`<img class="poster" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(Q[0])}/hqdefault.jpg"><button class="bigplay" id="bp"><span class="c"></span><b>${mins(Q.reduce((a,id)=>a+BY[id][4],0))}분 수련 시작</b></button>`;
   $("bp").onclick=()=>$("play").click();
 }
@@ -258,11 +261,12 @@ $("list").addEventListener("click",e=>{const a=e.target.dataset.a;if(a){Q.push(a
 let loaded=0,cued=null;
 function makePlayer(id,off,auto){
   cued=id;
-  player=new YT.Player("yt",{host:"https://www.youtube-nocookie.com",videoId:id,playerVars:{rel:0,modestbranding:1,playsinline:1,autoplay:auto?1:0,start:Math.floor(off)},
+  player=new YT.Player("yt",{host:"https://www.youtube-nocookie.com",videoId:id,playerVars:{rel:0,modestbranding:1,playsinline:1,controls:0,disablekb:1,iv_load_policy:3,fs:0,autoplay:auto?1:0,start:Math.floor(off)},
     events:{onReady:e=>{if(auto)e.target.playVideo()},onStateChange:onState}});
 }
 function onState(e){
   if(e.data===1&&cur!==loaded){cur=loaded;finished=false;document.body.classList.add("playing");$("now").hidden=false;drawCuts();drawQ();$("msg").textContent="";clearInterval(tick);tick=setInterval(progress,1000)}
+  if(e.data===1||e.data===2)$("pp").textContent=e.data===1?"일시정지":"계속하기";
   if(e.data===0)playAt(cur+1);
 }
 function playAt(i,off=0){
@@ -314,13 +318,13 @@ function finish(){
   drawQ();
 }
 let apiReady=false,pending=false;
-window.onYouTubeIframeAPIReady=()=>{apiReady=true;if(pending){pending=false;playAt(0)}else if(Q.length&&cur<0&&!finished)drawPoster()};
+window.onYouTubeIframeAPIReady=()=>{apiReady=true;if(pending){pending=false;playAt(0)}};
+$("pp").onclick=()=>{if(!player||!player.getPlayerState)return;player.getPlayerState()===1?player.pauseVideo():player.playVideo()};
 $("play").onclick=()=>{
   if(!Q.length){$("msg").textContent="먼저 수련을 담아 주세요.";return}
   $("msg").textContent="";
   if(!apiReady){pending=true;return}
-  if(cur<0&&player&&player.playVideo&&cued===Q[0]){loaded=0;player.playVideo();setTimeout(()=>{if(cur<0)$("msg").textContent="영상 가운데의 ▶ 버튼을 눌러도 시작됩니다."},1500)}
-  else playAt(0);
+  playAt(0);
   $("stage").scrollIntoView({behavior:"smooth"});
 };
 $("share").onclick=async()=>{
