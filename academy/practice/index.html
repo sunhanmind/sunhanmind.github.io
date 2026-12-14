@@ -52,6 +52,7 @@ header b{font-family:"Gowun Batang",serif;font-size:19px}
 #nowt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #left{flex:none;white-space:nowrap}
 @media(max-width:600px){#left .rm{display:none}}
+body.touch #pp{display:none}
 #pp{min-height:40px;min-width:88px;padding:0 14px;background:#1c2b25;color:var(--paper);border:1px solid #3b4d45;font-size:14px}
 .seek{flex:1;position:relative;height:32px;display:flex;align-items:center;cursor:pointer;touch-action:none;border-radius:8px}
 .seek:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -274,17 +275,17 @@ function drawLib(){
 }
 $("tabs").addEventListener("click",e=>{const t=e.target.dataset.t;if(t){tab=t;drawLib()}});
 $("list").addEventListener("click",e=>{const a=e.target.dataset.a;if(a){Q.push(a);finished=false;drawQ();save();$("msg").textContent=`「${label(BY[a])}」을 담았습니다. 지금 ${mins(Q.reduce((s,id)=>s+BY[id][4],0))}분입니다.`}});
-let loaded=0,cued=null;
+let loaded=0,cued=null;const TOUCH=matchMedia("(pointer:coarse)").matches;if(TOUCH)document.body.classList.add("touch");
 function makePlayer(id,off,auto){
   cued=id;
-  player=new YT.Player("yt",{host:"https://www.youtube-nocookie.com",videoId:id,playerVars:{rel:0,modestbranding:1,playsinline:1,controls:0,disablekb:1,iv_load_policy:3,fs:0,autoplay:auto?1:0,start:Math.floor(off)},
+  player=new YT.Player("yt",{host:"https://www.youtube-nocookie.com",videoId:id,playerVars:{rel:0,modestbranding:1,playsinline:1,controls:TOUCH?1:0,disablekb:TOUCH?0:1,iv_load_policy:3,fs:0,autoplay:auto?1:0,start:Math.floor(off)},
     events:{onReady:e=>{if(auto)e.target.playVideo()},onStateChange:onState}});
 }
 function onState(e){
   if(e.data===1)reveal();
   if(e.data===1&&cur!==loaded){cur=loaded;finished=false;document.body.classList.add("playing");$("now").hidden=false;drawCuts();drawQ();$("msg").textContent="";clearInterval(tick);tick=setInterval(progress,1000)}
   if(e.data===1||e.data===2){$("pp").textContent=e.data===1?"일시정지":"계속하기";clearTimeout(wd);wd=null;if(e.data===1)$("msg").textContent=""}
-  if(e.data===3&&!wd&&cur>=0){wd=setTimeout(()=>{wd=null;if(player&&player.getPlayerState&&player.getPlayerState()===3)reload()},8000)}
+  if((e.data===5||e.data===-1)&&cur>=0){reveal();$("msg").textContent="영상 가운데 ▶를 눌러 이어서 수련하세요."}
   if(e.data===0)playAt(cur+1);
 }
 function playAt(i,off=0){
@@ -339,11 +340,7 @@ function finish(){
 }
 let apiReady=false,pending=false;
 window.onYouTubeIframeAPIReady=()=>{apiReady=true;if(pending){pending=false;playAt(0)}else if(Q.length&&cur<0&&!finished&&!player)drawPoster()};
-function reload(){if(!player||cur<0)return;$("msg").textContent="영상을 다시 불러오는 중입니다.";player.loadVideoById({videoId:Q[cur],startSeconds:Math.max(0,lastT-2)})}
-$("pp").onclick=()=>{if(!player||!player.getPlayerState)return;const st=player.getPlayerState();
-  if(st===1){player.pauseVideo();return}
-  if(st===2){player.playVideo();clearTimeout(wd);wd=setTimeout(()=>{wd=null;const n=player&&player.getPlayerState?player.getPlayerState():-9;if(n!==1&&n!==2)reload()},6000);return}
-  reload()};
+$("pp").onclick=()=>{if(!player||!player.getPlayerState)return;player.getPlayerState()===1?player.pauseVideo():player.playVideo()};
 $("play").onclick=()=>{
   if(!Q.length){$("msg").textContent="먼저 수련을 담아 주세요.";return}
   $("msg").textContent="";
