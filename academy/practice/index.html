@@ -278,10 +278,12 @@ $("list").addEventListener("click",e=>{const a=e.target.dataset.a;if(a){Q.push(a
 let loaded=0,cued=null;const TOUCH=matchMedia("(pointer:coarse)").matches;if(TOUCH)document.body.classList.add("touch");
 function makePlayer(id,off,auto){
   cued=id;
-  player=new YT.Player("yt",{host:"https://www.youtube-nocookie.com",videoId:id,playerVars:{rel:0,modestbranding:1,playsinline:1,controls:TOUCH?1:0,disablekb:TOUCH?0:1,iv_load_policy:3,fs:0,autoplay:auto?1:0,start:Math.floor(off)},
-    events:{onReady:e=>{if(auto)e.target.playVideo()},onStateChange:onState}});
+  player=new YT.Player("yt",{host:"https://www.youtube-nocookie.com",videoId:id,playerVars:{rel:0,modestbranding:1,playsinline:1,controls:TOUCH?1:0,disablekb:TOUCH?0:1,cc_load_policy:0,iv_load_policy:3,fs:0,autoplay:auto?1:0,start:Math.floor(off)},
+    events:{onReady:e=>{noCC(e.target);if(auto)e.target.playVideo()},onStateChange:onState,onApiChange:e=>noCC(e.target)}});
 }
+function noCC(p){try{p.unloadModule("captions");p.unloadModule("cc")}catch(x){}}
 function onState(e){
+  if(e.data===1)noCC(e.target);
   if(e.data===1)reveal();
   if(e.data===1&&cur!==loaded){cur=loaded;finished=false;document.body.classList.add("playing");$("now").hidden=false;drawCuts();drawQ();$("msg").textContent="";clearInterval(tick);tick=setInterval(progress,1000)}
   if(e.data===1||e.data===2){$("pp").textContent=e.data===1?"일시정지":"계속하기";clearTimeout(wd);wd=null;if(e.data===1)$("msg").textContent=""}
