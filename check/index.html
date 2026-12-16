@@ -49,7 +49,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Noto Sans KR', sans-serif;
-    background: #f4f2ee;
+    background: #f5f1e8;
     color: #2c2c2c;
     min-height: 100vh;
     padding: 0;
@@ -60,7 +60,7 @@
      헤더
      ════════════════════════════════════ */
   .header {
-    background: linear-gradient(180deg, #1a2a3a 0%, #142030 100%);
+    background: linear-gradient(180deg, #1d2c25 0%, #14201b 100%);
     text-align: center;
     padding: 50px 24px 32px;
     position: relative;
@@ -72,13 +72,13 @@
     top: 16px; left: 50%;
     transform: translateX(-50%);
     width: 30px; height: 1px;
-    background: #8cc63f;
+    background: #8fb09f;
     opacity: 0.6;
   }
   .brand {
     font-size: 11px;
     letter-spacing: 4px;
-    color: #8cc63f;
+    color: #8fb09f;
     font-weight: 500;
     margin-bottom: 16px;
     text-transform: uppercase;
@@ -94,17 +94,17 @@
   }
   .header-sub {
     font-size: 13px;
-    color: #7a9ab8;
+    color: #b4c4ba;
     font-weight: 300;
     line-height: 1.85;
   }
-  .header-sub strong { color: #f5b551; font-weight: 600; }
+  .header-sub strong { color: #d9b982; font-weight: 600; }
 
   /* ════════════════════════════════════
      진행바 (sticky)
      ════════════════════════════════════ */
   .progress-wrap {
-    background: #142030;
+    background: #14201b;
     padding: 12px 24px 24px;
     position: sticky;
     top: 0;
@@ -113,28 +113,28 @@
   }
   .progress-bar {
     height: 5px;
-    background: #2e3f52;
+    background: #2b3e34;
     border-radius: 3px;
     overflow: hidden;
     box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);
   }
   .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #8cc63f, #a8e050);
+    background: linear-gradient(90deg, #8fb09f, #b4cdbf);
     border-radius: 3px;
     transition: width 0.4s ease;
     width: 0%;
-    box-shadow: 0 0 8px rgba(140, 198, 63, 0.4);
+    box-shadow: 0 0 8px rgba(110, 139, 126, 0.4);
   }
   .progress-label {
     display: flex;
     justify-content: space-between;
     margin-top: 12px;
     font-size: 12px;
-    color: #6a8aaa;
+    color: #9db3a7;
     letter-spacing: 0.05em;
   }
-  .progress-label .pct { color: #8cc63f; font-weight: 600; }
+  .progress-label .pct { color: #8fb09f; font-weight: 600; }
 
   /* ════════════════════════════════════
      섹션 구분
@@ -155,19 +155,19 @@
     flex-shrink: 0;
     box-shadow: 0 2px 6px rgba(0,0,0,0.06);
   }
-  .s-body { background: #e0eef5; }
-  .s-flow { background: #dff2e4; }
-  .s-mind { background: #ede0f8; }
+  .s-body { background: #ede7da; }
+  .s-flow { background: #dfe8e2; }
+  .s-mind { background: #efe6d6; }
 
   .s-title {
     font-family: 'Noto Serif KR', serif;
     font-size: 15px;
     font-weight: 700;
-    color: #1a2a3a;
+    color: #1d2c25;
     letter-spacing: -0.01em;
   }
-  .s-sub { font-size: 11.5px; color: #98a8b8; margin-top: 2px; letter-spacing: 0.02em; }
-  .s-line { flex: 1; height: 1px; background: #e0dcd4; }
+  .s-sub { font-size: 11.5px; color: #7c7668; margin-top: 2px; letter-spacing: 0.02em; }
+  .s-line { flex: 1; height: 1px; background: #ddd6c7; }
 
   /* ════════════════════════════════════
      아이템 카드
@@ -191,8 +191,8 @@
     transform: translateY(-1px);
   }
   .item-card.checked {
-    box-shadow: 0 2px 12px rgba(140, 198, 63, 0.25);
-    background: #fafff5;
+    box-shadow: 0 2px 12px rgba(110, 139, 126, 0.25);
+    background: #fbfaf5;
   }
   .item-inner {
     display: flex;
@@ -204,8 +204,8 @@
   .item-num {
     width: 28px; height: 28px;
     border-radius: 50%;
-    background: #eef0f3;
-    color: #8a9ab0;
+    background: #ede7da;
+    color: #7c7668;
     font-size: 12px; font-weight: 600;
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
@@ -213,9 +213,9 @@
     transition: all 0.25s;
   }
   .item-card.checked .item-num {
-    background: #8cc63f;
+    background: #8fb09f;
     color: #fff;
-    box-shadow: 0 2px 6px rgba(140, 198, 63, 0.3);
+    box-shadow: 0 2px 6px rgba(110, 139, 126, 0.3);
   }
 
   .item-tag {
@@ -227,9 +227,9 @@
     font-weight: 500;
     letter-spacing: 0.02em;
   }
-  .tag-body { background: #e3eefd; color: #2e60aa; }
-  .tag-flow { background: #e3f5ea; color: #2e7a48; }
-  .tag-mind { background: #ede0f8; color: #6030a0; }
+  .tag-body { background: #ede7da; color: #4d5f55; }
+  .tag-flow { background: #e4ece7; color: #3f6454; }
+  .tag-mind { background: #efe6d6; color: #7d6136; }
 
   .item-text {
     font-size: 15px;
@@ -238,11 +238,11 @@
     flex: 1;
     transition: color 0.2s;
   }
-  .item-card.checked .item-text { color: #3e6020; font-weight: 500; }
+  .item-card.checked .item-text { color: #2f4a3e; font-weight: 500; }
 
   .item-check {
     width: 24px; height: 24px;
-    border: 2px solid #d0d5dc;
+    border: 2px solid #c9c3b4;
     border-radius: 7px;
     flex-shrink: 0;
     margin-top: 2px;
@@ -250,9 +250,9 @@
     transition: all 0.25s;
   }
   .item-card.checked .item-check {
-    background: #8cc63f;
-    border-color: #8cc63f;
-    box-shadow: 0 2px 4px rgba(140, 198, 63, 0.3);
+    background: #8fb09f;
+    border-color: #8fb09f;
+    box-shadow: 0 2px 4px rgba(110, 139, 126, 0.3);
   }
   .item-check svg { display: none; }
   .item-card.checked .item-check svg { display: block; }
@@ -266,7 +266,7 @@
     padding: 0 16px;
   }
   .result-card {
-    background: linear-gradient(180deg, #1a2a3a 0%, #142030 100%);
+    background: linear-gradient(180deg, #1d2c25 0%, #14201b 100%);
     border-radius: 18px;
     padding: 36px 28px;
     color: #fff;
@@ -275,7 +275,7 @@
   .result-tag {
     font-size: 11px;
     letter-spacing: 4px;
-    color: #8cc63f;
+    color: #8fb09f;
     font-weight: 500;
     text-transform: uppercase;
     margin-bottom: 14px;
@@ -298,7 +298,7 @@
     margin-bottom: 24px;
   }
   .cat-detail {
-    background: #243548;
+    background: #26382f;
     border-radius: 12px;
     padding: 18px 20px;
     margin-bottom: 12px;
@@ -306,14 +306,14 @@
     border: 1px solid transparent;
   }
   .cat-detail.alert {
-    background: linear-gradient(180deg, #2e3a4a 0%, #1f2a3a 100%);
-    border-color: rgba(245, 181, 81, 0.4);
-    box-shadow: 0 4px 12px rgba(245, 181, 81, 0.1);
+    background: linear-gradient(180deg, #2e3a2f 0%, #1f2a22 100%);
+    border-color: rgba(176, 141, 91, 0.4);
+    box-shadow: 0 4px 12px rgba(176, 141, 91, 0.1);
   }
   .cat-detail.severe {
-    background: linear-gradient(180deg, #3a2a2a 0%, #2a1f1f 100%);
-    border-color: rgba(224, 112, 112, 0.4);
-    box-shadow: 0 4px 12px rgba(224, 112, 112, 0.15);
+    background: linear-gradient(180deg, #3a2b25 0%, #2a1f1b 100%);
+    border-color: rgba(190, 110, 90, 0.4);
+    box-shadow: 0 4px 12px rgba(190, 110, 90, 0.15);
   }
 
   .cat-detail-head {
@@ -337,12 +337,12 @@
     line-height: 1.3;
     letter-spacing: -0.01em;
   }
-  .cat-detail.alert .cat-detail-name { color: #f5d091; }
-  .cat-detail.severe .cat-detail-name { color: #f0a0a0; }
+  .cat-detail.alert .cat-detail-name { color: #e6cfa3; }
+  .cat-detail.severe .cat-detail-name { color: #e0a898; }
 
   .cat-detail-tag {
     font-size: 11.5px;
-    color: #6a8aaa;
+    color: #9db3a7;
     margin-top: 3px;
     letter-spacing: 0.02em;
   }
@@ -356,40 +356,40 @@
     font-weight: 700;
     color: #fff;
   }
-  .cat-detail.alert .cat-detail-score { color: #f5b551; }
-  .cat-detail.severe .cat-detail-score { color: #e07070; }
+  .cat-detail.alert .cat-detail-score { color: #d9b982; }
+  .cat-detail.severe .cat-detail-score { color: #d08a78; }
   .cat-detail-max {
     font-size: 13px;
-    color: #4a6070;
+    color: #8fa097;
     margin-left: 2px;
   }
 
   /* 진행바 */
   .cat-detail-bar {
     height: 4px;
-    background: #1a2a3a;
+    background: #1d2c25;
     border-radius: 2px;
     overflow: hidden;
     margin-bottom: 14px;
   }
   .cat-detail-bar-fill {
     height: 100%;
-    background: #4a6070;
+    background: #8fa097;
     border-radius: 2px;
     transition: all 0.5s ease;
   }
   .cat-detail.alert .cat-detail-bar-fill {
-    background: linear-gradient(90deg, #f5b551, #f5d091);
+    background: linear-gradient(90deg, #d9b982, #e6cfa3);
   }
   .cat-detail.severe .cat-detail-bar-fill {
-    background: linear-gradient(90deg, #e07070, #f0a0a0);
+    background: linear-gradient(90deg, #d08a78, #e0a898);
   }
 
   /* 설명 영역 */
   .cat-detail-desc {
     font-size: 13.5px;
     line-height: 1.85;
-    color: #98a8b8;
+    color: #b9c9c0;
     padding-top: 4px;
   }
   .cat-detail-desc strong {
@@ -397,18 +397,18 @@
     font-weight: 500;
   }
   .cat-detail.alert .cat-detail-desc strong {
-    color: #f5d091;
+    color: #e6cfa3;
   }
   .cat-detail.severe .cat-detail-desc strong {
-    color: #f0a0a0;
+    color: #e0a898;
   }
   .cat-detail-desc .care {
     display: block;
     margin-top: 10px;
     padding-top: 10px;
-    border-top: 1px solid rgba(140, 198, 63, 0.15);
+    border-top: 1px solid rgba(110, 139, 126, 0.15);
     font-size: 13px;
-    color: #8cc63f;
+    color: #8fb09f;
     font-style: italic;
   }
   .cat-detail-desc .care::before {
@@ -418,26 +418,26 @@
 
   /* 종합 메시지 */
   .result-message {
-    background: #243548;
+    background: #26382f;
     border-radius: 10px;
     padding: 20px 22px;
     font-size: 14px;
     line-height: 1.95;
-    color: #b0c0d0;
+    color: #c3d0c8;
     margin-top: 24px;
   }
-  .result-message strong { color: #8cc63f; font-weight: 500; }
+  .result-message strong { color: #8fb09f; font-weight: 500; }
 
   /* ════════════════════════════════════
      9단계 좌선 명상법 추천 박스
      ════════════════════════════════════ */
   .meditation-section {
-    background: linear-gradient(180deg, #1a3a2a 0%, #142a20 100%);
+    background: linear-gradient(180deg, #1d362b 0%, #142a20 100%);
     border-radius: 14px;
     padding: 28px 24px;
     margin-top: 28px;
-    border: 1px solid rgba(140, 198, 63, 0.25);
-    box-shadow: 0 4px 16px rgba(140, 198, 63, 0.08);
+    border: 1px solid rgba(110, 139, 126, 0.25);
+    box-shadow: 0 4px 16px rgba(110, 139, 126, 0.08);
   }
 
   .meditation-header {
@@ -458,12 +458,12 @@
   }
   .meditation-sub {
     font-size: 13px;
-    color: #a8c890;
+    color: #a9c4b5;
     line-height: 1.85;
     font-weight: 300;
   }
   .meditation-sub strong {
-    color: #8cc63f;
+    color: #8fb09f;
     font-weight: 500;
   }
 
@@ -478,7 +478,7 @@
     background: rgba(255, 255, 255, 0.04);
     border-radius: 10px;
     padding: 18px 20px;
-    border-left: 2px solid #8cc63f;
+    border-left: 2px solid #8fb09f;
     transition: all 0.3s;
   }
   .stage-card:hover {
@@ -496,7 +496,7 @@
     font-family: 'Noto Serif KR', serif;
     font-weight: 400;
     font-size: 22px;
-    color: #8cc63f;
+    color: #8fb09f;
     flex-shrink: 0;
     min-width: 32px;
     letter-spacing: 0.02em;
@@ -517,12 +517,12 @@
   }
   .stage-desc {
     font-size: 13.5px;
-    color: #a8c890;
+    color: #a9c4b5;
     line-height: 1.85;
     padding-left: 46px;
   }
   .stage-desc strong {
-    color: #c8e8a8;
+    color: #cfe0d6;
     font-weight: 500;
   }
 
@@ -530,9 +530,9 @@
     text-align: center;
     padding-top: 18px;
     margin-top: 4px;
-    border-top: 1px solid rgba(140, 198, 63, 0.2);
+    border-top: 1px solid rgba(110, 139, 126, 0.2);
     font-size: 13px;
-    color: #8cc63f;
+    color: #8fb09f;
     line-height: 1.95;
     font-style: italic;
   }
@@ -547,14 +547,14 @@
   .cta-text {
     font-family: 'Noto Serif KR', serif;
     font-size: 16px;
-    color: #4a6070;
+    color: #4d5f55;
     margin-bottom: 22px;
     line-height: 1.85;
   }
   .cta-button {
     display: inline-block;
     padding: 16px 36px;
-    background: #1a2a3a;
+    background: #1d2c25;
     color: #fff;
     font-family: 'Noto Sans KR', sans-serif;
     font-weight: 500;
@@ -562,34 +562,34 @@
     border-radius: 30px;
     text-decoration: none;
     transition: all 0.3s;
-    border: 1px solid #8cc63f;
+    border: 1px solid #8fb09f;
     cursor: pointer;
     letter-spacing: 0.05em;
   }
   .cta-button:hover {
-    background: #8cc63f;
-    color: #1a2a3a;
+    background: #8fb09f;
+    color: #1d2c25;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(140, 198, 63, 0.3);
+    box-shadow: 0 6px 20px rgba(110, 139, 126, 0.3);
   }
   .cta-button-sub {
     display: inline-block;
     margin-top: 14px;
     padding: 13px 30px;
     background: transparent;
-    color: #4a6070;
+    color: #4d5f55;
     font-family: 'Noto Sans KR', sans-serif;
     font-weight: 400;
     font-size: 13.5px;
     border-radius: 30px;
     text-decoration: none;
-    border: 1px solid #c3c9ce;
+    border: 1px solid #c9cec9;
     transition: all 0.25s;
     letter-spacing: 0.03em;
   }
   .cta-button-sub:hover {
-    border-color: #8cc63f;
-    color: #1a2a3a;
+    border-color: #8fb09f;
+    color: #1d2c25;
   }
   .cta-capture {
     max-width: 520px;
@@ -598,7 +598,7 @@
     background: #eceae5;
     border-radius: 10px;
     font-size: 14px;
-    color: #4a6070;
+    color: #4d5f55;
     line-height: 1.9;
   }
   .med-note {
@@ -607,7 +607,7 @@
     padding: 0 30px 6px;
     text-align: center;
     font-size: 12.5px;
-    color: #8a9198;
+    color: #7c7668;
     line-height: 1.85;
   }
 
@@ -616,8 +616,8 @@
     display: block;
     margin: 24px auto 0;
     background: transparent;
-    border: 1px solid #4a6070;
-    color: #6a8aaa;
+    border: 1px solid #8fa097;
+    color: #9db3a7;
     padding: 11px 30px;
     border-radius: 24px;
     font-size: 12.5px;
@@ -627,8 +627,8 @@
     letter-spacing: 0.05em;
   }
   .reset-btn:hover {
-    border-color: #8cc63f;
-    color: #8cc63f;
+    border-color: #8fb09f;
+    color: #8fb09f;
   }
 
   /* 안내문 */
@@ -638,34 +638,34 @@
     padding: 24px 30px;
     text-align: center;
     font-size: 12.5px;
-    color: #98a8b8;
+    color: #7c7668;
     line-height: 1.95;
     background: #fff;
     border-radius: 10px;
-    border-left: 3px solid #8cc63f;
+    border-left: 3px solid #8fb09f;
   }
-  .notice strong { color: #1a2a3a; font-weight: 600; }
+  .notice strong { color: #1d2c25; font-weight: 600; }
 
   /* Footer */
   .footer {
     text-align: center;
     padding: 40px 30px;
-    color: #6a8aaa;
+    color: #9db3a7;
     font-size: 12px;
-    background: #142030;
+    background: #14201b;
     margin-top: 40px;
   }
   .footer .sign {
     font-family: 'Noto Serif KR', serif;
     font-size: 15px;
-    color: #8cc63f;
+    color: #8fb09f;
     margin-bottom: 10px;
     letter-spacing: 0.15em;
   }
   .footer-divider {
     width: 30px;
     height: 1px;
-    background: #8cc63f;
+    background: #8fb09f;
     margin: 0 auto 16px;
     opacity: 0.4;
   }
@@ -679,14 +679,14 @@
   }
 
   /* ── 사이트 메뉴 (대표 사이트와 연결) ── */
-  .sb{background:#1a2a3a;border-bottom:1px solid rgba(255,255,255,.08)}
+  .sb{background:#1d2c25;border-bottom:1px solid rgba(255,255,255,.08)}
   .sb-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px}
-  .sb-brand{font-family:'Noto Serif KR',serif;font-size:15px;letter-spacing:.04em;color:#f4f2ee;text-decoration:none;white-space:nowrap}
+  .sb-brand{font-family:'Noto Serif KR',serif;font-size:15px;letter-spacing:.04em;color:#f5f1e8;text-decoration:none;white-space:nowrap}
   .sb-links{display:flex;align-items:center;gap:22px}
-  .sb-links a{font-size:13px;color:#a9bccf;text-decoration:none;white-space:nowrap}
+  .sb-links a{font-size:13px;color:#b9c9c0;text-decoration:none;white-space:nowrap}
   .sb-links a:hover{color:#fff}
-  .sb-links .sb-cta{border:1px solid rgba(244,242,238,.45);border-radius:999px;padding:6px 14px;color:#f4f2ee}
-  .nav-menu{display:none;align-items:center;gap:6px;font:inherit;font-size:13px;cursor:pointer;background:none;border:1px solid rgba(244,242,238,.45);border-radius:999px;padding:6px 14px;color:#f4f2ee;white-space:nowrap}
+  .sb-links .sb-cta{border:1px solid rgba(244,242,238,.45);border-radius:999px;padding:6px 14px;color:#f5f1e8}
+  .nav-menu{display:none;align-items:center;gap:6px;font:inherit;font-size:13px;cursor:pointer;background:none;border:1px solid rgba(244,242,238,.45);border-radius:999px;padding:6px 14px;color:#f5f1e8;white-space:nowrap}
   @media(max-width:820px){.sb-links a:not(.sb-acad){display:none}.nav-menu{display:inline-flex}.sb-links{gap:14px}}
   @media(max-width:370px){.sb-acad .m-hide{display:none}}
   .mnav{position:fixed;inset:0;z-index:200;background:#14201B;color:#F5F1E8;overflow-y:auto;text-align:left}
@@ -885,7 +885,7 @@
     <div style="flex:1">
       <div class="item-tag tag-flow">순환</div>
       <div class="item-text">밤에 자다가 소변을 보기 위해 1번 이상 꼭 깨서 깊은 잠을 자기 힘들다.
-        <span style="display:block; margin-top:6px; font-size:12.5px; color:#9a8f80;">
+        <span style="display:block; margin-top:6px; font-size:12.5px; color:#7c7668;">
         · 이 항목이 오래 이어진다면 병원에서 먼저 확인해 보시기를 권합니다.</span></div>
     </div>
     <div class="item-check"><svg width="14" height="10" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -896,7 +896,7 @@
     <div style="flex:1">
       <div class="item-tag tag-flow">순환</div>
       <div class="item-text">화장실을 자주 가는데 막상 시원하지 않고, 소변 색이 물처럼 너무 투명하다.
-        <span style="display:block; margin-top:6px; font-size:12.5px; color:#9a8f80;">
+        <span style="display:block; margin-top:6px; font-size:12.5px; color:#7c7668;">
         · 갈증이 함께 심하시다면 병원에서 먼저 확인해 보시기를 권합니다.</span></div>
     </div>
     <div class="item-check"><svg width="14" height="10" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -1286,11 +1286,11 @@
     if (total === 0) {
       messageEl.innerHTML = '해당되는 항목을 체크해 보세요 — 정(精)·기(氣)·신(神) 세 가지 결을 함께 살펴보실 수 있습니다.';
     } else if (severeCats.length >= 2) {
-      messageEl.innerHTML = `<strong style="color: #e07070;">${severeCats.join(', ')}</strong> 모두 오래 지쳐 있는 상태입니다.<br><br><strong>많이 체크되셨다고 놀라지 않으셔도 됩니다.</strong> 저희를 찾아오시는 분들 대부분이 이 정도에서 시작하십니다.<br><br>다만 <strong>어느 결이 가장 지쳐 있는지 아신 것</strong>만으로도 — 회복은 이미 시작된 겁니다.`;
+      messageEl.innerHTML = `<strong style="color: #d08a78;">${severeCats.join(', ')}</strong> 모두 오래 지쳐 있는 상태입니다.<br><br><strong>많이 체크되셨다고 놀라지 않으셔도 됩니다.</strong> 저희를 찾아오시는 분들 대부분이 이 정도에서 시작하십니다.<br><br>다만 <strong>어느 결이 가장 지쳐 있는지 아신 것</strong>만으로도 — 회복은 이미 시작된 겁니다.`;
     } else if (severeCats.length > 0) {
-      messageEl.innerHTML = `<strong style="color: #e07070;">${severeCats.join(', ')}</strong> 쪽이 특히 지쳐 있습니다.<br><br>전부를 한 번에 바꾸실 필요는 없습니다. <strong>이 한 곳부터 시작하시면</strong> — 나머지가 자연스럽게 따라옵니다.`;
+      messageEl.innerHTML = `<strong style="color: #d08a78;">${severeCats.join(', ')}</strong> 쪽이 특히 지쳐 있습니다.<br><br>전부를 한 번에 바꾸실 필요는 없습니다. <strong>이 한 곳부터 시작하시면</strong> — 나머지가 자연스럽게 따라옵니다.`;
     } else if (alertCats.length > 0) {
-      messageEl.innerHTML = `<strong style="color: #f5b551;">${alertCats.join(', ')}</strong> 쪽에서 신호가 시작되고 있습니다.<br><br>아직 크게 무너지기 전입니다. <strong>지금이 가장 돌리기 쉬운 때</strong>입니다.`;
+      messageEl.innerHTML = `<strong style="color: #d9b982;">${alertCats.join(', ')}</strong> 쪽에서 신호가 시작되고 있습니다.<br><br>아직 크게 무너지기 전입니다. <strong>지금이 가장 돌리기 쉬운 때</strong>입니다.`;
     } else if (total >= 7) {
       messageEl.innerHTML = `전반적으로 <strong>에너지가 흔들리고 있는 상태</strong>입니다.<br><br>한 가지만 정해서 시작하셔도 됩니다. 호흡이든, 몸이든, 마음이든 — <strong>한 곳이 풀리면 나머지도 따라옵니다.</strong>`;
     } else {

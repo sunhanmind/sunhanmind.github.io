@@ -75,3 +75,4 @@ footer.foot a{color:inherit}
 .qa-doc figcaption,.qa-doc .crumb,.qa-doc .crumb a,.qa-doc .upd,.qa-doc .eyebrow,.qa-doc aside,.qa-doc aside p,.qa-doc aside a{font-size:14.5px!important}
 .qa-doc figcaption,.qa-doc .upd,.qa-doc aside p{color:#4f4a3f!important}
 .closing small,.foot{font-size:14px!important}
+@media(max-width:480px){.tbl th,.tbl td{padding:10px 6px}.tbl thead th{white-space:normal}}
