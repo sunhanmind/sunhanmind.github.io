@@ -386,7 +386,7 @@ function jump(t){
   sk.addEventListener("keydown",e=>{if(cur<0)return;const d={ArrowRight:30,ArrowLeft:-30,ArrowUp:60,ArrowDown:-60}[e.key];if(d){e.preventDefault();jump(nowT()+d)}});
 }
 const NOTE="https://seonhan-academy.pages.dev/note";
-function feelUrl(m){const tl=Q.map(id=>{const v=BY[id];return v[1]==="몸"?v[3]:GN[v[1]]+" "+NAMES[v[2]]}).join(", ");return NOTE+"?src="+encodeURIComponent("/academy/practice/")+"&t="+encodeURIComponent(("수련장 · "+(m?m+"분 · ":"")+tl).slice(0,80))}
+function feelUrl(m){const tl=[...new Set(Q.map(id=>{const v=BY[id];return v[1]==="몸"?v[3]:GN[v[1]]+" "+NAMES[v[2]]}))].join(", ");return NOTE+"?src="+encodeURIComponent("/academy/practice/")+"&t="+encodeURIComponent(("수련장 · "+(m?m+"분 · ":"")+tl).slice(0,80))}
 $("feelnow").addEventListener("click",e=>{e.currentTarget.href=feelUrl(Q.length?mins(Q.reduce((a,id)=>a+BY[id][4],0)):0)});
 function finish(){
   const m=mins(Q.reduce((a,id)=>a+BY[id][4],0));
