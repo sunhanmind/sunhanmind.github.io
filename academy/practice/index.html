@@ -114,7 +114,10 @@ body.touch #pp{display:none}
 .feel-line{font-size:13px;opacity:.8;margin:12px 0 0}
 .total{font-family:"Gowun Batang",serif;font-size:30px;margin:4px 0 14px}
 .total small{font-family:"Noto Sans KR";font-size:14px;opacity:.7;margin-left:6px}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts{display:flex;flex-wrap:nowrap;gap:8px}
+.acts button{flex:1 1 auto;white-space:nowrap;padding:0 14px}
+.acts .go{flex:1.4 1 auto}
+.feel-line button{background:none;border:0;min-height:0;padding:0;color:inherit;font-size:inherit;text-decoration:underline;cursor:pointer}
 .go{background:var(--gold);color:#14201B;font-weight:700}
 .ghost{background:transparent;color:var(--paper);border:1px solid #3b4d45}
 .msg{font-size:13px;opacity:.8;min-height:20px;margin-top:8px}
@@ -130,12 +133,12 @@ body:not(.has-q) .acts{display:none}
     <p class="log" id="log"></p>
     <ul class="queue" id="queue"></ul>
     <div class="acts">
-      <button class="go" id="play">이어서 수련 시작</button>
-      <button class="ghost" id="share">이 순서를 링크로 복사</button>
+      <button class="go" id="play">수련 시작</button>
+      <button class="ghost" id="feelnow" type="button">느낌 남기기</button>
       <button class="ghost" id="clear">비우기</button>
     </div>
     <div class="msg" id="msg" role="status"></div>
-    <p class="feel-line"><a id="feelnow" href="https://seonhan-academy.pages.dev/note?src=/academy/practice/" target="_blank" rel="noopener">수련 느낌 남기기</a> · <a href="https://seonhan-academy.pages.dev/note/mine" target="_blank" rel="noopener">나의 느낌 노트</a></p>
+    <p class="feel-line"><a href="https://seonhan-academy.pages.dev/note/mine" target="_blank" rel="noopener">나의 느낌 노트</a> · <button id="share" type="button">이 순서를 링크로 복사</button></p>
   </div>
 </div></section>
 
@@ -387,7 +390,7 @@ function jump(t){
 }
 const NOTE="https://seonhan-academy.pages.dev/note";
 function feelUrl(m){const tl=[...new Set(Q.map(id=>{const v=BY[id];return v[1]==="몸"?v[3]:GN[v[1]]+" "+NAMES[v[2]]}))].join(", ");return NOTE+"?src="+encodeURIComponent("/academy/practice/")+"&t="+encodeURIComponent(("수련장 · "+(m?m+"분 · ":"")+tl).slice(0,80))}
-$("feelnow").addEventListener("click",e=>{e.currentTarget.href=feelUrl(Q.length?mins(Q.reduce((a,id)=>a+BY[id][4],0)):0)});
+$("feelnow").addEventListener("click",()=>{window.open(feelUrl(Q.length?mins(Q.reduce((a,id)=>a+BY[id][4],0)):0),"_blank","noopener")});
 function finish(){
   const m=mins(Q.reduce((a,id)=>a+BY[id][4],0));
   clearInterval(tick);cur=-1;finished=true;document.body.classList.remove("playing");$("now").hidden=true;
