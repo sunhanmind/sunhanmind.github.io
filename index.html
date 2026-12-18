@@ -26,7 +26,7 @@
 <link rel="canonical" href="https://seonhan.kr/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"></noscript>
 
 <script type="application/ld+json">
 {
@@ -666,7 +666,7 @@ footer{color:rgba(245,241,232,.72)!important}
 .sfoot a{color:rgba(245,241,232,.9);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(245,241,232,.35)}
 .sfoot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:22px auto 0;max-width:340px;padding-top:20px;border-top:1px solid rgba(245,241,232,.12)}
 .sfoot-links a{text-decoration:none;font-size:14.5px;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
-.sfoot-latin{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:.24em;margin-top:24px;color:rgba(245,241,232,.38)}
+.sfoot-latin{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:.24em;margin-top:24px;color:rgba(245,241,232,.66)}
 .sfoot-latin a{color:inherit;text-decoration:none}
 .mnav-contact{display:flex;justify-content:center;gap:24px;margin-top:20px;font-size:15px}.mnav-contact a{color:inherit;opacity:.85;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(245,241,232,.35)}
 </style>
@@ -712,6 +712,7 @@ footer{color:rgba(245,241,232,.72)!important}
 
 
 <!-- ══════════ ① 첫 화면 ══════════ -->
+<main>
 <header class="hero" id="top">
   <div class="breath">
     <i></i><i></i><i></i>
@@ -829,17 +830,17 @@ footer{color:rgba(245,241,232,.72)!important}
     <div class="steps rv">
       <div class="step">
         <b>01</b>
-        <h4>수련에서 느낀다</h4>
+        <h4 role="heading" aria-level="3">수련에서 느낀다</h4>
         <span>잠들어 있던 몸의 감각을 깨웁니다.</span>
       </div>
       <div class="step">
         <b>02</b>
-        <h4>일상에서 알아차린다</h4>
+        <h4 role="heading" aria-level="3">일상에서 알아차린다</h4>
         <span>반응이 올라오는 순간이 잡힙니다.</span>
       </div>
       <div class="step">
         <b>03</b>
-        <h4>다르게 선택한다</h4>
+        <h4 role="heading" aria-level="3">다르게 선택한다</h4>
         <span>늘 하던 대로 하지 않을 수 있게 됩니다.</span>
       </div>
     </div>
@@ -854,8 +855,8 @@ footer{color:rgba(245,241,232,.72)!important}
 
     <figure class="photos rv">
       <div class="grid">
-        <img src="/img/space/record-desk.webp" width="1000" height="1333" decoding="async" alt="기록을 적는 자리. 노트와 펜이 놓인 낮은 탁자" loading="lazy">
-        <img src="/img/space/hall-wide.webp" width="1000" height="1310" decoding="async" alt="매트가 놓인 수련실 전경" loading="lazy">
+        <img src="/img/space/record-desk.webp" srcset="/img/space/record-desk-640.webp 640w, /img/space/record-desk.webp 1000w" sizes="(max-width:640px) 46vw, 295px" width="1000" height="1333" decoding="async" alt="기록을 적는 자리. 노트와 펜이 놓인 낮은 탁자" loading="lazy">
+        <img src="/img/space/hall-wide.webp" srcset="/img/space/hall-wide-640.webp 640w, /img/space/hall-wide.webp 1000w" sizes="(max-width:640px) 46vw, 295px" width="1000" height="1310" decoding="async" alt="매트가 놓인 수련실 전경" loading="lazy">
       </div>
       <figcaption>기록을 나누는 자리, 그리고 매주 앉는 자리.</figcaption>
     </figure>
@@ -1032,10 +1033,10 @@ footer{color:rgba(245,241,232,.72)!important}
 
     <figure class="photos rv">
       <div class="grid">
-        <img src="/img/space/one-seat.webp" width="1000" height="1333" decoding="async" alt="매트 한 장과 차가 놓인 자리" loading="lazy">
-        <img src="/img/space/tea-incense.webp" width="1000" height="745" decoding="async" alt="차 도구와 향이 놓인 좌식 탁자" loading="lazy">
-        <img src="/img/space/mirror-cushion.webp" width="1000" height="1312" decoding="async" alt="거울 앞에 놓인 방석" loading="lazy">
-        <img src="/img/space/hansil-room.webp" width="1000" height="1322" decoding="async" alt="좌식 탁자와 방석이 놓인 한실 수련 공간" loading="lazy">
+        <img src="/img/space/one-seat.webp" srcset="/img/space/one-seat-640.webp 640w, /img/space/one-seat.webp 1000w" sizes="(max-width:640px) 46vw, 295px" width="1000" height="1333" decoding="async" alt="매트 한 장과 차가 놓인 자리" loading="lazy">
+        <img src="/img/space/tea-incense.webp" srcset="/img/space/tea-incense-640.webp 640w, /img/space/tea-incense.webp 1000w" sizes="(max-width:640px) 46vw, 295px" width="1000" height="745" decoding="async" alt="차 도구와 향이 놓인 좌식 탁자" loading="lazy">
+        <img src="/img/space/mirror-cushion.webp" srcset="/img/space/mirror-cushion-640.webp 640w, /img/space/mirror-cushion.webp 1000w" sizes="(max-width:640px) 46vw, 295px" width="1000" height="1312" decoding="async" alt="거울 앞에 놓인 방석" loading="lazy">
+        <img src="/img/space/hansil-room.webp" srcset="/img/space/hansil-room-640.webp 640w, /img/space/hansil-room.webp 1000w" sizes="(max-width:640px) 46vw, 295px" width="1000" height="1322" decoding="async" alt="좌식 탁자와 방석이 놓인 한실 수련 공간" loading="lazy">
       </div>
     </figure>
 
@@ -1110,8 +1111,8 @@ footer{color:rgba(245,241,232,.72)!important}
 
     <figure class="photos rv">
       <div class="grid">
-        <img src="/img/space/hands-sense.webp" width="1000" height="738" decoding="async" alt="두 손으로 몸 앞의 감각을 살피는 모습" loading="lazy">
-        <img src="/img/space/group-practice-a.webp" width="900" height="900" decoding="async" alt="지도자가 앞에서 동작을 보여주는 수업 장면" loading="lazy">
+        <img src="/img/space/hands-sense.webp" srcset="/img/space/hands-sense-640.webp 640w, /img/space/hands-sense.webp 1000w" sizes="(max-width:640px) 46vw, 295px" width="1000" height="738" decoding="async" alt="두 손으로 몸 앞의 감각을 살피는 모습" loading="lazy">
+        <img src="/img/space/group-practice-a.webp" srcset="/img/space/group-practice-a-640.webp 640w, /img/space/group-practice-a.webp 900w" sizes="(max-width:640px) 46vw, 295px" width="900" height="900" decoding="async" alt="지도자가 앞에서 동작을 보여주는 수업 장면" loading="lazy">
       </div>
       <figcaption>손끝에서 무엇이 느껴지는지부터 시작합니다.</figcaption>
     </figure>
@@ -1126,8 +1127,8 @@ footer{color:rgba(245,241,232,.72)!important}
 
     <figure class="photos tall rv">
       <div class="grid">
-        <img src="/img/space/guide-two.webp" width="1000" height="1250" decoding="async" alt="수련 공간에서 이야기하는 지도자" loading="lazy">
-        <img src="/img/space/guide-class-a.webp" width="900" height="900" decoding="async" alt="두 사람이 나란히 앉아 수업을 진행하는 모습" loading="lazy">
+        <img src="/img/space/guide-two.webp" srcset="/img/space/guide-two-640.webp 640w, /img/space/guide-two.webp 1000w" sizes="(max-width:640px) 46vw, 295px" width="1000" height="1250" decoding="async" alt="수련 공간에서 이야기하는 지도자" loading="lazy">
+        <img src="/img/space/guide-class-a.webp" srcset="/img/space/guide-class-a-640.webp 640w, /img/space/guide-class-a.webp 900w" sizes="(max-width:640px) 46vw, 295px" width="900" height="900" decoding="async" alt="두 사람이 나란히 앉아 수업을 진행하는 모습" loading="lazy">
       </div>
       <figcaption>수업도, 회원의 기록을 읽는 일도 두 사람이 함께 합니다.</figcaption>
     </figure>
@@ -1203,8 +1204,8 @@ footer{color:rgba(245,241,232,.72)!important}
 
     <figure class="photos rv">
       <div class="grid">
-        <img src="/img/space/sitting-back.webp" width="1000" height="748" decoding="async" alt="매트 위에 앉아 수련 중인 뒷모습" loading="lazy">
-        <img src="/img/space/adjust-1on1.webp" width="900" height="900" decoding="async" alt="지도자가 회원의 자세를 직접 잡아주는 모습" loading="lazy">
+        <img src="/img/space/sitting-back.webp" srcset="/img/space/sitting-back-640.webp 640w, /img/space/sitting-back.webp 1000w" sizes="(max-width:640px) 46vw, 295px" width="1000" height="748" decoding="async" alt="매트 위에 앉아 수련 중인 뒷모습" loading="lazy">
+        <img src="/img/space/adjust-1on1.webp" srcset="/img/space/adjust-1on1-640.webp 640w, /img/space/adjust-1on1.webp 900w" sizes="(max-width:640px) 46vw, 295px" width="900" height="900" decoding="async" alt="지도자가 회원의 자세를 직접 잡아주는 모습" loading="lazy">
       </div>
       <figcaption>첫 60분은 한 분만을 위한 자리입니다.</figcaption>
     </figure>
@@ -1356,6 +1357,7 @@ footer{color:rgba(245,241,232,.72)!important}
   </div>
 </div>
 
+</main>
 <footer class="sfoot">
   <div class="sfoot-name">선한인연 선한명상 명상컨텐츠 연구소</div>
   <p>서울 광진구 아차산로78길 43 리버리치빌 503호<br>
