@@ -11,3 +11,5 @@ Disallow: /guides/
 Disallow: /ojt/
 
 Sitemap: https://seonhan.kr/sitemap.xml
+
+#DaumWebMasterTool:887e6e5c1ac079e5e5d2bfcfb86fe6e6a5b2129132d8fbae0003ccf93970a0c3:arGxi2t6C59i6ialfzgqEw==
