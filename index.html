@@ -1268,45 +1268,6 @@ footer{color:rgba(245,241,232,.72)!important}
   </div>
 </section>
 
-<!-- ══════════ 최근 글 · 열린 서재에 새 글이 올라오면 저절로 바뀝니다 ══════════ -->
-<section id="news" style="padding-top:0">
-  <div class="wrap">
-    <div class="eyebrow rv">최근에 쓴 글</div>
-    <ul class="links news rv">
-      <li><a href="/academy/member-diaries/"><span>명상 일지에 쓸 말이 없을 때</span><time datetime="2026-12-16">2026.12.16</time></a></li>
-      <li><a href="/academy/pain-health/"><span>치료를 받아도 왜 서너 시간이면 다시 굳을까</span><time datetime="2026-12-14">2026.12.14</time></a></li>
-      <li><a href="/academy/food-eating/"><span>배가 부른데 왜 또 손이 갈까</span><time datetime="2026-12-11">2026.12.11</time></a></li>
-    </ul>
-    <a class="ask-all rv" href="/academy/columns/">열린 서재 전체 보기</a>
-  </div>
-</section>
-<script>
-(function(){
-  var box=document.querySelector('.news'); if(!box||!window.fetch||!window.DOMParser) return;
-  function get(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.text()})}
-  function run(){
-    get('/academy/columns/').then(function(t){
-      var d=new DOMParser().parseFromString(t,'text/html');
-      var as=[].slice.call(d.querySelectorAll('section[data-series="열린 서재"] .clist a'),0,3);
-      if(as.length<3||as[0].getAttribute('href')===box.querySelector('a').getAttribute('href')) return;
-      return Promise.all(as.map(function(a){
-        return get(a.getAttribute('href')).then(function(x){
-          var m=x.match(/"datePublished":\s*"(\d{4}-\d\d-\d\d)/);
-          return {h:a.getAttribute('href'),t:a.querySelector('.tt').textContent,d:m?m[1]:''};
-        });
-      })).then(function(p){
-        box.querySelectorAll('li').forEach(function(li,i){
-          var a=li.querySelector('a'),q=a.querySelector('time');
-          a.setAttribute('href',p[i].h);a.querySelector('span').textContent=p[i].t;
-          q.textContent=p[i].d.replace(/-/g,'.');q.setAttribute('datetime',p[i].d);
-        });
-      });
-    }).catch(function(){});
-  }
-  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();run()}},{rootMargin:'800px'});o.observe(box)} else run();
-})();
-</script>
-
 <!-- ══════════ ⑨ 위치 · 문의 ══════════ -->
 <section id="visit">
   <div class="wrap">
